@@ -1,3 +1,101 @@
 # Airport flight board archiver
 
-The code shared by the flight board archives in this organization. Work in progress.
+The code shared by the flight board archives of Iran's airports. Each airport has its own repository in
+[airpor-ir](https://github.com/airpor-ir) with its data, a README that describes the files, and short workflows that call
+the ones here. The archive this grew out of is [erfnzdeh/ika-archive](https://github.com/erfnzdeh/ika-archive).
+
+## The archives
+
+| Airport | Archive | Board |
+|---|---|---|
+| Mehrabad International Airport (THR) | [thr-archive](https://github.com/airpor-ir/thr-archive) | [fids.airport.ir](https://fids.airport.ir/2/) |
+| Mashhad International Airport (MHD) | [mhd-archive](https://github.com/airpor-ir/mhd-archive) | [fids.airport.ir](https://fids.airport.ir/102/) |
+| Shiraz International Airport (SYZ) | [syz-archive](https://github.com/airpor-ir/syz-archive) | [fids.airport.ir](https://fids.airport.ir/1/) |
+| Tabriz International Airport (TBZ) | [tbz-archive](https://github.com/airpor-ir/tbz-archive) | [fids.airport.ir](https://fids.airport.ir/103/) |
+| Isfahan International Airport (IFN) | [ifn-archive](https://github.com/airpor-ir/ifn-archive) | [fids.airport.ir](https://fids.airport.ir/114/) |
+| Ahvaz International Airport (AWZ) | [awz-archive](https://github.com/airpor-ir/awz-archive) | [fids.airport.ir](https://fids.airport.ir/401/) |
+| Kerman International Airport (KER) | [ker-archive](https://github.com/airpor-ir/ker-archive) | [fids.airport.ir](https://fids.airport.ir/201/) |
+| Bushehr Airport (BUZ) | [buz-archive](https://github.com/airpor-ir/buz-archive) | [fids.airport.ir](https://fids.airport.ir/104/) |
+| Bandar Abbas International Airport (BND) | [bnd-archive](https://github.com/airpor-ir/bnd-archive) | [fids.airport.ir](https://fids.airport.ir/117/) |
+| Sari Dasht-e Naz International Airport (SRY) | [sry-archive](https://github.com/airpor-ir/sry-archive) | [fids.airport.ir](https://fids.airport.ir/106/) |
+| Ramsar Airport (RZR) | [rzr-archive](https://github.com/airpor-ir/rzr-archive) | [fids.airport.ir](https://fids.airport.ir/1701/) |
+| Yazd Airport (AZD) | [azd-archive](https://github.com/airpor-ir/azd-archive) | [fids.airport.ir](https://fids.airport.ir/107/) |
+| Kermanshah Airport (KSH) | [ksh-archive](https://github.com/airpor-ir/ksh-archive) | [fids.airport.ir](https://fids.airport.ir/111/) |
+| Urmia Airport (OMH) | [omh-archive](https://github.com/airpor-ir/omh-archive) | [fids.airport.ir](https://fids.airport.ir/110/) |
+| Rasht Airport (RAS) | [ras-archive](https://github.com/airpor-ir/ras-archive) | [fids.airport.ir](https://fids.airport.ir/203/) |
+| Zahedan International Airport (ZAH) | [zah-archive](https://github.com/airpor-ir/zah-archive) | [fids.airport.ir](https://fids.airport.ir/109/) |
+| Abadan International Airport (ABD) | [abd-archive](https://github.com/airpor-ir/abd-archive) | [fids.airport.ir](https://fids.airport.ir/301/) |
+| Gorgan Airport (GBT) | [gbt-archive](https://github.com/airpor-ir/gbt-archive) | [fids.airport.ir](https://fids.airport.ir/202/) |
+| Hamedan Airport (HDM) | [hdm-archive](https://github.com/airpor-ir/hdm-archive) | [fids.airport.ir](https://fids.airport.ir/112/) |
+| Ardabil Airport (ADU) | [adu-archive](https://github.com/airpor-ir/adu-archive) | [fids.airport.ir](https://fids.airport.ir/113/) |
+| Ilam Airport (IIL) | [iil-archive](https://github.com/airpor-ir/iil-archive) | [fids.airport.ir](https://fids.airport.ir/105/) |
+| Birjand International Airport (XBJ) | [xbj-archive](https://github.com/airpor-ir/xbj-archive) | [fids.airport.ir](https://fids.airport.ir/204/) |
+| Sanandaj Airport (SDG) | [sdg-archive](https://github.com/airpor-ir/sdg-archive) | [fids.airport.ir](https://fids.airport.ir/402/) |
+| Shahrekord Airport (CQD) | [cqd-archive](https://github.com/airpor-ir/cqd-archive) | [fids.airport.ir](https://fids.airport.ir/108/) |
+| Bojnord Airport (BJB) | [bjb-archive](https://github.com/airpor-ir/bjb-archive) | [fids.airport.ir](https://fids.airport.ir/901/) |
+| Larestan Airport (LRR) | [lrr-archive](https://github.com/airpor-ir/lrr-archive) | [fids.airport.ir](https://fids.airport.ir/601/) |
+| Khorramabad Airport (KHD) | [khd-archive](https://github.com/airpor-ir/khd-archive) | [fids.airport.ir](https://fids.airport.ir/701/) |
+| Parsabad-Moghan Airport (PFQ) | [pfq-archive](https://github.com/airpor-ir/pfq-archive) | [fids.airport.ir](https://fids.airport.ir/702/) |
+| Semnan Airport (SNX) | [snx-archive](https://github.com/airpor-ir/snx-archive) | [fids.airport.ir](https://fids.airport.ir/801/) |
+| Shahroud International Airport (RUD) | [rud-archive](https://github.com/airpor-ir/rud-archive) | [fids.airport.ir](https://fids.airport.ir/802/) |
+| Nowshahr Airport (NSH) | [nsh-archive](https://github.com/airpor-ir/nsh-archive) | [fids.airport.ir](https://fids.airport.ir/1201/) |
+| Yasuj Airport (YES) | [yes-archive](https://github.com/airpor-ir/yes-archive) | [fids.airport.ir](https://fids.airport.ir/1001/) |
+| Zanjan Airport (JWN) | [jwn-archive](https://github.com/airpor-ir/jwn-archive) | [fids.airport.ir](https://fids.airport.ir/501/) |
+| Arak Airport (AJK) | [ajk-archive](https://github.com/airpor-ir/ajk-archive) | [fids.airport.ir](https://fids.airport.ir/1401/) |
+| Zabol Airport (ACZ) | [acz-archive](https://github.com/airpor-ir/acz-archive) | [fids.airport.ir](https://fids.airport.ir/1501/) |
+| Lamerd Airport (LFM) | [lfm-archive](https://github.com/airpor-ir/lfm-archive) | [fids.airport.ir](https://fids.airport.ir/1601/) |
+| Kish International Airport (KIH) | [kih-archive](https://github.com/airpor-ir/kih-archive) | [kishairport.ir](https://kishairport.ir/flight-information) |
+| Qeshm International Airport (GSM) | [gsm-archive](https://github.com/airpor-ir/gsm-archive) | [padmco.com](https://padmco.com/arrivals/) |
+
+Three boards serve them: [fids.airport.ir](https://fids.airport.ir/) of the Iran Airports Company, and the airports' own
+at Kish and Qeshm. Each has a module in [`board_archive/boards`](board_archive/boards) that says what to know about it.
+
+## How it works
+
+| Workflow | Runs in | When | What |
+|---|---|---|---|
+| `poll.yml` | each archive | every 10 minutes | reads the board, commits what changed, publishes the RSS feeds |
+| `daily.yml` | each archive | after midnight in Tehran | writes the monthly `full` files, a release and the `data` branch |
+| `aircraft.yml` | each archive | twice a day | matches flights to aircraft |
+| `backup.yml` | each archive | weekly, monthly | copies the archive to Software Heritage, the Internet Archive and Zenodo |
+| `gather.yml` | here | once a day | writes [`legs`](legs): what adsb.lol and Flightradar24 heard of the flights on all boards |
+| `watch.yml` | here | hourly | fails if a board was hardly read in the last three hours |
+
+The archives call the workflows on `main` here, so a change here reaches all of them at their next run.
+
+**The trigger.** GitHub starts only a few of the scheduled runs, so the Cloudflare Worker in [`trigger`](trigger) starts
+every `poll.yml` every 10 minutes. It needs a fine-grained GitHub token of the organization with **Actions: Read and
+write** as its `GITHUB_TOKEN` secret. If the token expires, `watch.yml` fails.
+
+**Secrets**, all optional, set for the organization: `IA_ACCESS_KEY`, `IA_SECRET_KEY`, `ZENODO_TOKEN` and `SWH_TOKEN` for the
+backups, and `BOARD_PROXY`, an HTTP proxy to read the boards through if they stop answering from outside Iran.
+
+## Development
+
+```bash
+uv sync
+uv run pytest
+cd ../mhd-archive                                    # an archive, next to this repository
+export PYTHONPATH=../archiver UV_PROJECT=../archiver
+uv run python -m board_archive poll                  # read the board once and update the day files
+uv run python -m board_archive aggregate             # rewrite the monthly full files
+uv run python -m board_archive aircraft              # match the flights of the last days to aircraft
+uv run python -m board_archive feeds                 # write the RSS feeds to _site/
+uv run python -m board_archive verify                # check the files and that both calendars agree
+uv run python -m board_archive artifacts             # write the release files to artifact/
+uv run python -m board_archive backup snapshot       # write a backup snapshot to backup/
+```
+
+The README and workflows of the archives are written from [`templates`](templates). After changing a template, or
+adding an airport to [`airports.json`](airports.json), run this with all archives checked out in one directory, then
+commit in each:
+
+```bash
+uv run python -m board_archive scaffold ..
+```
+
+## License
+
+The code is under the MIT license. The files in `legs` come from [adsb.lol](https://www.adsb.lol/), under the
+[Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), and from
+[Flightradar24](https://www.flightradar24.com/), under its own terms. Each line names its source.

@@ -1,0 +1,67 @@
+name: Match aircraft (shared)
+
+# Called by the aircraft.yml of every archive, twice a day: gives the flights of the last days the aircraft
+# named by the boards and by the legs files that gather.yml wrote.
+on:
+  workflow_call:
+
+permissions:
+  contents: write
+
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONPATH: ${{ github.workspace }}/archiver
+      UV_PROJECT: ${{ github.workspace }}/archiver
+    defaults:
+      run:
+        working-directory: archive
+
+    steps:
+      - name: Checkout the archive
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: archive
+
+      - name: Checkout the archiver
+        uses: actions/checkout@v7
+        with:
+          repository: airpor-ir/archiver
+          ref: main
+          path: archiver
+          sparse-checkout: |
+            board_archive
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          working-directory: archiver
+
+      - name: Install Dependencies
+        run: uv sync --no-dev
+
+      - name: Match aircraft
+        run: uv run --no-sync python -m board_archive aircraft
+
+      - name: Verify archive
+        run: uv run --no-sync python -m board_archive verify
+
+      - name: Commit and Push Changes
+        run: |
+          if [ ! -d aircraft ] || [ -z "$(git status --porcelain -- aircraft)" ]; then
+            echo "No changes"
+            exit 0
+          fi
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add aircraft
+          git commit -m "Update aircraft - $(TZ=Asia/Tehran date +'%Y/%m/%d')"
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 5))
+          done
+          exit 1

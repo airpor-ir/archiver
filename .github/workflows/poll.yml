@@ -1,0 +1,103 @@
+name: Poll (shared)
+
+# Called by the poll.yml of every archive: reads the airport's board once, commits what changed, and publishes
+# the RSS feeds on GitHub Pages if a flight changed.
+on:
+  workflow_call:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+    env:
+      PYTHONPATH: ${{ github.workspace }}/archiver
+      UV_PROJECT: ${{ github.workspace }}/archiver
+    defaults:
+      run:
+        working-directory: archive
+
+    steps:
+      # The tip of main, not the commit this run was triggered on: a run may start late or wait for
+      # another one, and a reading added to an old readings file conflicts with those pushed since.
+      - name: Checkout the archive
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: archive
+
+      - name: Checkout the archiver
+        uses: actions/checkout@v7
+        with:
+          repository: airpor-ir/archiver
+          ref: main
+          path: archiver
+          sparse-checkout: |
+            board_archive
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          working-directory: archiver
+
+      - name: Install Dependencies
+        run: uv sync --no-dev
+
+      # BOARD_PROXY is only needed if a site stops answering from outside Iran. Python's urllib picks it up.
+      - name: Read the board
+        env:
+          HTTPS_PROXY: ${{ secrets.BOARD_PROXY }}
+          HTTP_PROXY: ${{ secrets.BOARD_PROXY }}
+        run: uv run --no-sync python -m board_archive poll
+
+      - name: Verify archive
+        run: uv run --no-sync python -m board_archive verify
+
+      - name: Commit and Push Changes
+        id: commit
+        run: |
+          # Every successful reading at least appends a line to its readings file. An airport without
+          # flights so far has no day files yet.
+          if [ -n "$(git status --porcelain -- gregorian)" ]; then
+            echo "flights=true" >> "$GITHUB_OUTPUT"
+          fi
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for path in gregorian jalali readings; do
+            if [ -d "$path" ]; then git add "$path"; fi
+          done
+          git commit -m "Update flights - $(TZ=Asia/Tehran date +'%Y/%m/%d %H:%M')"
+          # The daily and aircraft workflows may have pushed meanwhile. They only touch the full files
+          # and the aircraft, so the rebase is clean.
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            # A rebase that stopped half-way would make every further attempt fail.
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+      # The feeds are only in the Pages deployment, never committed. The next change publishes them again, so
+      # trouble at GitHub Pages does not fail the reading.
+      - name: Write the RSS feeds
+        if: steps.commit.outputs.flights == 'true'
+        run: uv run --no-sync python -m board_archive feeds --out "$GITHUB_WORKSPACE/_site"
+
+      - name: Upload the feeds
+        if: steps.commit.outputs.flights == 'true'
+        continue-on-error: true
+        id: upload
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Publish the feeds
+        if: steps.upload.outcome == 'success'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5

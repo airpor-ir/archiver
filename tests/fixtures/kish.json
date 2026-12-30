@@ -1,0 +1,1788 @@
+{
+ "success": true,
+ "message": "Flight information was read from cache successfully.",
+ "data": {
+  "fa": {
+   "arrival": [
+    {
+     "flightId": 193266,
+     "airline": "کیش",
+     "airlineIata": "KIS",
+     "airlineIcao": "KIS",
+     "flightNumber": "7005",
+     "city": "کرمان",
+     "date": "2026-12-29T13:30:00+03:30",
+     "day": "سه شنبه",
+     "time": "13:30",
+     "realTime": "13:15",
+     "delayTime": null,
+     "status": [
+      {
+       "message": "اعلام ورود",
+       "params": [
+        "13:20"
+       ],
+       "time": "13:20"
+      },
+      {
+       "message": "نشست",
+       "params": [
+        "13:15"
+       ],
+       "time": "13:15"
+      },
+      {
+       "message": "پایان تحویل بار",
+       "params": [
+        "13:46:04"
+       ],
+       "time": "13:46:04"
+      }
+     ],
+     "description": "پایان تحویل بار (۱۳:۴۶)",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [
+      "7"
+     ],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193232,
+     "airline": "فلای کیش",
+     "airlineIata": "TKN",
+     "airlineIcao": "TKN",
+     "flightNumber": "3135",
+     "city": "اصفهان",
+     "date": "2026-12-29T13:40:00+03:30",
+     "day": "سه شنبه",
+     "time": "13:40",
+     "realTime": "14:03",
+     "delayTime": null,
+     "status": [
+      {
+       "message": "اعلام ورود",
+       "params": [
+        "14:00"
+       ],
+       "time": "14:00"
+      },
+      {
+       "message": "نشست",
+       "params": [
+        "14:03"
+       ],
+       "time": "14:03"
+      },
+      {
+       "message": "پایان تحویل بار",
+       "params": [
+        "14:34:05"
+       ],
+       "time": "14:34:05"
+      }
+     ],
+     "description": "پایان تحویل بار (۱۴:۳۴)",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [
+      "3"
+     ],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193079,
+     "airline": "سپهران",
+     "airlineIata": "SHI",
+     "airlineIcao": "SHI",
+     "flightNumber": "5566",
+     "city": "اهواز",
+     "date": "2026-12-29T15:30:00+03:30",
+     "day": "سه شنبه",
+     "time": "15:30",
+     "realTime": "15:23",
+     "delayTime": null,
+     "status": [
+      {
+       "message": "اعلام ورود",
+       "params": [
+        "15:20"
+       ],
+       "time": "15:20"
+      },
+      {
+       "message": "نشست",
+       "params": [
+        "15:23"
+       ],
+       "time": "15:23"
+      },
+      {
+       "message": "پایان تحویل بار",
+       "params": [
+        "16:12:04"
+       ],
+       "time": "16:12:04"
+      }
+     ],
+     "description": "پایان تحویل بار (۱۶:۱۲)",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [
+      "3",
+      "2"
+     ],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193361,
+     "airline": "لادایرویز",
+     "airlineIata": "LMB",
+     "airlineIcao": "LMB",
+     "flightNumber": "2008",
+     "city": "تهران",
+     "date": "2026-12-30T13:45:00+03:30",
+     "day": "چهارشنبه",
+     "time": "13:45",
+     "realTime": null,
+     "delayTime": null,
+     "status": [
+      {
+       "message": "لغو شد",
+       "params": [],
+       "time": "08:39:54"
+      }
+     ],
+     "description": "لغو شد",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193348,
+     "airline": "کیش",
+     "airlineIata": "KIS",
+     "airlineIcao": "KIS",
+     "flightNumber": "7025",
+     "city": "تهران",
+     "date": "2026-12-30T16:45:00+03:30",
+     "day": "چهارشنبه",
+     "time": "16:45",
+     "realTime": "18:04",
+     "delayTime": "17:45",
+     "status": [
+      {
+       "message": "اعلام تاخیر",
+       "params": [
+        "17:45"
+       ],
+       "time": "17:45"
+      },
+      {
+       "message": "اعلام ورود",
+       "params": [
+        "18:10"
+       ],
+       "time": "18:10"
+      },
+      {
+       "message": "اعلام تاخیر",
+       "params": [
+        "17:45"
+       ],
+       "time": "17:45"
+      },
+      {
+       "message": "نشست",
+       "params": [
+        "18:04"
+       ],
+       "time": "18:04"
+      },
+      {
+       "message": "پایان تحویل بار",
+       "params": [
+        "18:35:03"
+       ],
+       "time": "18:35:03"
+      }
+     ],
+     "description": "پایان تحویل بار (۱۸:۳۵)",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [
+      "5"
+     ],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193351,
+     "airline": "کیش",
+     "airlineIata": "KIS",
+     "airlineIcao": "KIS",
+     "flightNumber": "7061",
+     "city": "شیراز",
+     "date": "2026-12-30T20:15:00+03:30",
+     "day": "چهارشنبه",
+     "time": "20:15",
+     "realTime": null,
+     "delayTime": "21:15",
+     "status": [
+      {
+       "message": "اعلام تاخیر",
+       "params": [
+        "21:15"
+       ],
+       "time": "21:15"
+      },
+      {
+       "message": "اعلام تاخیر",
+       "params": [
+        "21:15"
+       ],
+       "time": "21:15"
+      }
+     ],
+     "description": "اعلام تاخیر (۲۱:۱۵)",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193460,
+     "airline": "لادایرویز",
+     "airlineIata": "LMB",
+     "airlineIcao": "LMB",
+     "flightNumber": "2008",
+     "city": "تهران",
+     "date": "2026-12-31T13:45:00+03:30",
+     "day": "پنج شنبه",
+     "time": "13:45",
+     "realTime": null,
+     "delayTime": null,
+     "status": [
+      {
+       "message": "طبق برنامه",
+       "params": [],
+       "time": null
+      }
+     ],
+     "description": "طبق برنامه",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    }
+   ],
+   "departure": [
+    {
+     "flightId": 193131,
+     "airline": "معراج",
+     "airlineIata": "MRJ",
+     "airlineIcao": "MRJ",
+     "flightNumber": "4841",
+     "city": "نجف",
+     "date": "2026-12-28T13:30:00+03:30",
+     "day": "دوشنبه",
+     "time": "13:30",
+     "realTime": "14:44",
+     "delayTime": null,
+     "status": [
+      {
+       "message": "پذیرش",
+       "params": [
+        "9",
+        "7"
+       ],
+       "time": "11:24:58"
+      },
+      {
+       "message": "پایان پذیرش مسافر",
+       "params": [],
+       "time": "12:44:04"
+      },
+      {
+       "message": "درب خروج",
+       "params": [
+        "3"
+       ],
+       "time": "13:46:38"
+      },
+      {
+       "message": "آماده پرواز",
+       "params": [],
+       "time": "14:02:41"
+      },
+      {
+       "message": "پرواز کرد",
+       "params": [
+        "14:44"
+       ],
+       "time": "14:44"
+      }
+     ],
+     "description": "پرواز کرد (۱۴:۴۴)",
+     "gate": [],
+     "counter": {
+      "0": "9",
+      "2": "7"
+     },
+     "authenticate": [],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193070,
+     "airline": "سپهران",
+     "airlineIata": "SHI",
+     "airlineIcao": "SHI",
+     "flightNumber": "4344",
+     "city": "مشهد",
+     "date": "2026-12-28T16:35:00+03:30",
+     "day": "دوشنبه",
+     "time": "16:35",
+     "realTime": "17:53",
+     "delayTime": "17:30",
+     "status": [
+      {
+       "message": "اعلام تاخیر",
+       "params": [
+        "17:30"
+       ],
+       "time": "17:30"
+      },
+      {
+       "message": "پذیرش",
+       "params": [
+        "25 ",
+        "26",
+        "27 "
+       ],
+       "time": "16:02:29"
+      },
+      {
+       "message": "پایان پذیرش مسافر",
+       "params": [],
+       "time": "17:22:04"
+      },
+      {
+       "message": "تشخیص هویت",
+       "params": [
+        "3,4"
+       ],
+       "time": "16:31:32"
+      },
+      {
+       "message": "درب خروج بسته شد",
+       "params": [],
+       "time": "17:43:37"
+      },
+      {
+       "message": "آماده پرواز",
+       "params": [],
+       "time": "17:43:39"
+      },
+      {
+       "message": "پرواز کرد",
+       "params": [
+        "17:53"
+       ],
+       "time": "17:53"
+      }
+     ],
+     "description": "پرواز کرد (۱۷:۵۳)",
+     "gate": [
+      "10"
+     ],
+     "counter": [
+      "25",
+      "26",
+      "27"
+     ],
+     "authenticate": [
+      "3",
+      "4"
+     ],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193206,
+     "airline": "آتا",
+     "airlineIata": "TBZ",
+     "airlineIcao": "TBZ",
+     "flightNumber": "5660",
+     "city": "تهران",
+     "date": "2026-12-28T17:40:00+03:30",
+     "day": "دوشنبه",
+     "time": "17:40",
+     "realTime": "20:08",
+     "delayTime": "19:40",
+     "status": [
+      {
+       "message": "اعلام تاخیر",
+       "params": [
+        "19:40"
+       ],
+       "time": "19:40"
+      },
+      {
+       "message": "پذیرش",
+       "params": [
+        "35 ",
+        "36 "
+       ],
+       "time": "17:41:18"
+      },
+      {
+       "message": "پایان پذیرش مسافر",
+       "params": [],
+       "time": "19:02:04"
+      },
+      {
+       "message": "تشخیص هویت",
+       "params": [
+        "5,6"
+       ],
+       "time": "18:42:55"
+      },
+      {
+       "message": "درب خروج بسته شد",
+       "params": [],
+       "time": "19:46:14"
+      },
+      {
+       "message": "آماده پرواز",
+       "params": [],
+       "time": "19:46:17"
+      },
+      {
+       "message": "پرواز کرد",
+       "params": [
+        "20:08"
+       ],
+       "time": "20:08"
+      }
+     ],
+     "description": "پرواز کرد (۲۰:۰۸)",
+     "gate": [
+      "9"
+     ],
+     "counter": [
+      "35",
+      "36"
+     ],
+     "authenticate": [
+      "5",
+      "6"
+     ],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193198,
+     "airline": "رایمون",
+     "airlineIata": "RAI",
+     "airlineIcao": "RAI",
+     "flightNumber": "7544",
+     "city": "یزد",
+     "date": "2026-12-29T08:35:00+03:30",
+     "day": "سه شنبه",
+     "time": "08:35",
+     "realTime": "10:16",
+     "delayTime": "09:40",
+     "status": [
+      {
+       "message": "اعلام تاخیر",
+       "params": [
+        "09:40"
+       ],
+       "time": "09:40"
+      },
+      {
+       "message": "پذیرش",
+       "params": [
+        "25 "
+       ],
+       "time": "08:17:20"
+      },
+      {
+       "message": "پایان پذیرش مسافر",
+       "params": [],
+       "time": "09:20:39"
+      },
+      {
+       "message": "تشخیص هویت",
+       "params": [
+        "3,4"
+       ],
+       "time": "08:22:11"
+      },
+      {
+       "message": "درب خروج بسته شد",
+       "params": [],
+       "time": "09:55:05"
+      },
+      {
+       "message": "آماده پرواز",
+       "params": [],
+       "time": "09:55:11"
+      },
+      {
+       "message": "پرواز کرد",
+       "params": [
+        "10:16"
+       ],
+       "time": "10:16"
+      }
+     ],
+     "description": "پرواز کرد (۱۰:۱۶)",
+     "gate": [
+      "2"
+     ],
+     "counter": [
+      "25"
+     ],
+     "authenticate": [
+      "3",
+      "4"
+     ],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193224,
+     "airline": "آتا",
+     "airlineIata": "TBZ",
+     "airlineIcao": "TBZ",
+     "flightNumber": "5653",
+     "city": "اصفهان",
+     "date": "2026-12-29T12:30:00+03:30",
+     "day": "سه شنبه",
+     "time": "12:30",
+     "realTime": "13:34",
+     "delayTime": "13:00",
+     "status": [
+      {
+       "message": "اعلام تاخیر",
+       "params": [
+        "13:00"
+       ],
+       "time": "13:00"
+      },
+      {
+       "message": "پذیرش",
+       "params": [
+        "33 ",
+        "34 "
+       ],
+       "time": "10:58:13"
+      },
+      {
+       "message": "پایان پذیرش مسافر",
+       "params": [],
+       "time": "12:19:03"
+      },
+      {
+       "message": "تشخیص هویت",
+       "params": [
+        "5,6"
+       ],
+       "time": "11:14:47"
+      },
+      {
+       "message": "درب خروج بسته شد",
+       "params": [],
+       "time": "13:12:11"
+      },
+      {
+       "message": "آماده پرواز",
+       "params": [],
+       "time": "13:12:24"
+      },
+      {
+       "message": "پرواز کرد",
+       "params": [
+        "13:34"
+       ],
+       "time": "13:34"
+      }
+     ],
+     "description": "پرواز کرد (۱۳:۳۴)",
+     "gate": [
+      "10"
+     ],
+     "counter": [
+      "33",
+      "34"
+     ],
+     "authenticate": [
+      "5",
+      "6"
+     ],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193289,
+     "airline": "تابان",
+     "airlineIata": "TBN",
+     "airlineIcao": "TBN",
+     "flightNumber": "6262",
+     "city": "تهران",
+     "date": "2026-12-29T14:00:00+03:30",
+     "day": "سه شنبه",
+     "time": "14:00",
+     "realTime": "15:06",
+     "delayTime": null,
+     "status": [
+      {
+       "message": "تاخیر دارد",
+       "params": [],
+       "time": null
+      },
+      {
+       "message": "پذیرش",
+       "params": [
+        "43 ",
+        "44 "
+       ],
+       "time": "13:17:32"
+      },
+      {
+       "message": "پایان پذیرش مسافر",
+       "params": [],
+       "time": "13:11:42"
+      },
+      {
+       "message": "تشخیص هویت",
+       "params": [
+        "5,6"
+       ],
+       "time": "13:34:34"
+      },
+      {
+       "message": "آماده پرواز",
+       "params": [],
+       "time": "14:48:31"
+      },
+      {
+       "message": "پرواز کرد",
+       "params": [
+        "15:06"
+       ],
+       "time": "15:06"
+      }
+     ],
+     "description": "پرواز کرد (۱۵:۰۶)",
+     "gate": [
+      "1"
+     ],
+     "counter": [
+      "43",
+      "44"
+     ],
+     "authenticate": [
+      "5",
+      "6"
+     ],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193080,
+     "airline": "سپهران",
+     "airlineIata": "SHI",
+     "airlineIcao": "SHI",
+     "flightNumber": "4365",
+     "city": "مشهد",
+     "date": "2026-12-29T14:05:00+03:30",
+     "day": "سه شنبه",
+     "time": "14:05",
+     "realTime": "14:16",
+     "delayTime": null,
+     "status": [
+      {
+       "message": "پذیرش",
+       "params": [
+        "2 ",
+        "3 ",
+        "4 "
+       ],
+       "time": "12:35:56"
+      },
+      {
+       "message": "تشخیص هویت",
+       "params": [
+        "3,4"
+       ],
+       "time": "13:08:56"
+      },
+      {
+       "message": "درب خروج",
+       "params": [
+        "8"
+       ],
+       "time": "13:35:40"
+      },
+      {
+       "message": "آماده پرواز",
+       "params": [],
+       "time": "13:53:24"
+      },
+      {
+       "message": "پرواز کرد",
+       "params": [
+        "14:16"
+       ],
+       "time": "14:16"
+      }
+     ],
+     "description": "پرواز کرد (۱۴:۱۶)",
+     "gate": [
+      "8"
+     ],
+     "counter": [
+      "2",
+      "3",
+      "4"
+     ],
+     "authenticate": [
+      "3",
+      "4"
+     ],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193121,
+     "airline": "مهر",
+     "airlineIata": "MEH",
+     "airlineIcao": "MEH",
+     "flightNumber": "4203",
+     "city": "تهران",
+     "date": "2026-12-29T14:15:00+03:30",
+     "day": "سه شنبه",
+     "time": "14:15",
+     "realTime": "14:32",
+     "delayTime": null,
+     "status": [
+      {
+       "message": "پذیرش",
+       "params": [
+        "37 ",
+        "38",
+        "36 "
+       ],
+       "time": "13:10:37"
+      },
+      {
+       "message": "پایان پذیرش مسافر",
+       "params": [],
+       "time": "14:01:18"
+      },
+      {
+       "message": "تشخیص هویت",
+       "params": [
+        "5,6"
+       ],
+       "time": "13:09:58"
+      },
+      {
+       "message": "درب خروج",
+       "params": [
+        "9"
+       ],
+       "time": "14:04:37"
+      },
+      {
+       "message": "آماده پرواز",
+       "params": [],
+       "time": "14:13:07"
+      },
+      {
+       "message": "پرواز کرد",
+       "params": [
+        "14:32"
+       ],
+       "time": "14:32"
+      }
+     ],
+     "description": "پرواز کرد (۱۴:۳۲)",
+     "gate": [
+      "9"
+     ],
+     "counter": [
+      "37",
+      "38",
+      "36"
+     ],
+     "authenticate": {
+      "0": "5",
+      "2": "6"
+     },
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193461,
+     "airline": "لادایرویز",
+     "airlineIata": "LMB",
+     "airlineIcao": "LMB",
+     "flightNumber": "2009",
+     "city": "تهران",
+     "date": "2026-12-31T14:45:00+03:30",
+     "day": "پنج شنبه",
+     "time": "14:45",
+     "realTime": null,
+     "delayTime": null,
+     "status": [
+      {
+       "message": "طبق برنامه",
+       "params": [],
+       "time": null
+      }
+     ],
+     "description": "طبق برنامه",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    }
+   ]
+  },
+  "en": {
+   "arrival": [
+    {
+     "flightId": 193266,
+     "airline": "Kish Air",
+     "airlineIata": "KIS",
+     "airlineIcao": "KIS",
+     "flightNumber": "7005",
+     "city": "Kerman",
+     "date": "2026-12-29T13:30:00+03:30",
+     "day": "Tuesday",
+     "time": "13:30",
+     "realTime": "13:15",
+     "delayTime": null,
+     "status": [
+      {
+       "message": "ARRIVAL AT",
+       "params": [
+        "13:20"
+       ],
+       "time": "13:20"
+      },
+      {
+       "message": "LANDING",
+       "params": [
+        "13:15"
+       ],
+       "time": "13:15"
+      },
+      {
+       "message": "BAGGAGE CLOSED",
+       "params": [
+        "13:46:04"
+       ],
+       "time": "13:46:04"
+      }
+     ],
+     "description": "BAGGAGE CLOSED (13:46)",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [
+      "7"
+     ],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193232,
+     "airline": "Fly Kish",
+     "airlineIata": "TKN",
+     "airlineIcao": "TKN",
+     "flightNumber": "3135",
+     "city": "Isfahan",
+     "date": "2026-12-29T13:40:00+03:30",
+     "day": "Tuesday",
+     "time": "13:40",
+     "realTime": "14:03",
+     "delayTime": null,
+     "status": [
+      {
+       "message": "ARRIVAL AT",
+       "params": [
+        "14:00"
+       ],
+       "time": "14:00"
+      },
+      {
+       "message": "LANDING",
+       "params": [
+        "14:03"
+       ],
+       "time": "14:03"
+      },
+      {
+       "message": "BAGGAGE CLOSED",
+       "params": [
+        "14:34:05"
+       ],
+       "time": "14:34:05"
+      }
+     ],
+     "description": "BAGGAGE CLOSED (14:34)",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [
+      "3"
+     ],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193079,
+     "airline": "Fly Sepehran",
+     "airlineIata": "SHI",
+     "airlineIcao": "SHI",
+     "flightNumber": "5566",
+     "city": "Ahwaz",
+     "date": "2026-12-29T15:30:00+03:30",
+     "day": "Tuesday",
+     "time": "15:30",
+     "realTime": "15:23",
+     "delayTime": null,
+     "status": [
+      {
+       "message": "ARRIVAL AT",
+       "params": [
+        "15:20"
+       ],
+       "time": "15:20"
+      },
+      {
+       "message": "LANDING",
+       "params": [
+        "15:23"
+       ],
+       "time": "15:23"
+      },
+      {
+       "message": "BAGGAGE CLOSED",
+       "params": [
+        "16:12:04"
+       ],
+       "time": "16:12:04"
+      }
+     ],
+     "description": "BAGGAGE CLOSED (16:12)",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [
+      "3",
+      "2"
+     ],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193361,
+     "airline": "Lad Airways",
+     "airlineIata": "LMB",
+     "airlineIcao": "LMB",
+     "flightNumber": "2008",
+     "city": "Tehran",
+     "date": "2026-12-30T13:45:00+03:30",
+     "day": "Wednesday",
+     "time": "13:45",
+     "realTime": null,
+     "delayTime": null,
+     "status": [
+      {
+       "message": "Canceled",
+       "params": [],
+       "time": "08:39:54"
+      }
+     ],
+     "description": "Canceled",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193348,
+     "airline": "Kish Air",
+     "airlineIata": "KIS",
+     "airlineIcao": "KIS",
+     "flightNumber": "7025",
+     "city": "Tehran",
+     "date": "2026-12-30T16:45:00+03:30",
+     "day": "Wednesday",
+     "time": "16:45",
+     "realTime": "18:04",
+     "delayTime": "17:45",
+     "status": [
+      {
+       "message": "Delayed Until",
+       "params": [
+        "17:45"
+       ],
+       "time": "17:45"
+      },
+      {
+       "message": "ARRIVAL AT",
+       "params": [
+        "18:10"
+       ],
+       "time": "18:10"
+      },
+      {
+       "message": "Delayed Until",
+       "params": [
+        "17:45"
+       ],
+       "time": "17:45"
+      },
+      {
+       "message": "LANDING",
+       "params": [
+        "18:04"
+       ],
+       "time": "18:04"
+      },
+      {
+       "message": "BAGGAGE CLOSED",
+       "params": [
+        "18:35:03"
+       ],
+       "time": "18:35:03"
+      }
+     ],
+     "description": "BAGGAGE CLOSED (18:35)",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [
+      "5"
+     ],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193351,
+     "airline": "Kish Air",
+     "airlineIata": "KIS",
+     "airlineIcao": "KIS",
+     "flightNumber": "7061",
+     "city": "Shiraz",
+     "date": "2026-12-30T20:15:00+03:30",
+     "day": "Wednesday",
+     "time": "20:15",
+     "realTime": null,
+     "delayTime": "21:15",
+     "status": [
+      {
+       "message": "Delayed Until",
+       "params": [
+        "21:15"
+       ],
+       "time": "21:15"
+      },
+      {
+       "message": "Delayed Until",
+       "params": [
+        "21:15"
+       ],
+       "time": "21:15"
+      }
+     ],
+     "description": "Delayed Until (21:15)",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193460,
+     "airline": "Lad Airways",
+     "airlineIata": "LMB",
+     "airlineIcao": "LMB",
+     "flightNumber": "2008",
+     "city": "Tehran",
+     "date": "2026-12-31T13:45:00+03:30",
+     "day": "Thursday",
+     "time": "13:45",
+     "realTime": null,
+     "delayTime": null,
+     "status": [
+      {
+       "message": "On Time",
+       "params": [],
+       "time": null
+      }
+     ],
+     "description": "On Time",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    }
+   ],
+   "departure": [
+    {
+     "flightId": 193131,
+     "airline": "Meraj",
+     "airlineIata": "MRJ",
+     "airlineIcao": "MRJ",
+     "flightNumber": "4841",
+     "city": "Najaf",
+     "date": "2026-12-28T13:30:00+03:30",
+     "day": "Monday",
+     "time": "13:30",
+     "realTime": "14:44",
+     "delayTime": null,
+     "status": [
+      {
+       "message": "CHECK IN",
+       "params": [
+        "9",
+        "7"
+       ],
+       "time": "11:24:58"
+      },
+      {
+       "message": "CHECK IN CLOSED",
+       "params": [],
+       "time": "12:44:04"
+      },
+      {
+       "message": "GATE",
+       "params": [
+        "3"
+       ],
+       "time": "13:46:38"
+      },
+      {
+       "message": "Ready For Departure",
+       "params": [],
+       "time": "14:02:41"
+      },
+      {
+       "message": "DEPARTED",
+       "params": [
+        "14:44"
+       ],
+       "time": "14:44"
+      }
+     ],
+     "description": "DEPARTED (14:44)",
+     "gate": [],
+     "counter": {
+      "0": "9",
+      "2": "7"
+     },
+     "authenticate": [],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193070,
+     "airline": "Fly Sepehran",
+     "airlineIata": "SHI",
+     "airlineIcao": "SHI",
+     "flightNumber": "4344",
+     "city": "Mashhad",
+     "date": "2026-12-28T16:35:00+03:30",
+     "day": "Monday",
+     "time": "16:35",
+     "realTime": "17:53",
+     "delayTime": "17:30",
+     "status": [
+      {
+       "message": "Delayed Until",
+       "params": [
+        "17:30"
+       ],
+       "time": "17:30"
+      },
+      {
+       "message": "CHECK IN",
+       "params": [
+        "25 ",
+        "26",
+        "27 "
+       ],
+       "time": "16:02:29"
+      },
+      {
+       "message": "CHECK IN CLOSED",
+       "params": [],
+       "time": "17:22:04"
+      },
+      {
+       "message": "ID Control",
+       "params": [
+        "3,4"
+       ],
+       "time": "16:31:32"
+      },
+      {
+       "message": "GATE CLOSED",
+       "params": [],
+       "time": "17:43:37"
+      },
+      {
+       "message": "Ready For Departure",
+       "params": [],
+       "time": "17:43:39"
+      },
+      {
+       "message": "DEPARTED",
+       "params": [
+        "17:53"
+       ],
+       "time": "17:53"
+      }
+     ],
+     "description": "DEPARTED (17:53)",
+     "gate": [
+      "10"
+     ],
+     "counter": [
+      "25",
+      "26",
+      "27"
+     ],
+     "authenticate": [
+      "3",
+      "4"
+     ],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193206,
+     "airline": "Ata",
+     "airlineIata": "TBZ",
+     "airlineIcao": "TBZ",
+     "flightNumber": "5660",
+     "city": "Tehran",
+     "date": "2026-12-28T17:40:00+03:30",
+     "day": "Monday",
+     "time": "17:40",
+     "realTime": "20:08",
+     "delayTime": "19:40",
+     "status": [
+      {
+       "message": "Delayed Until",
+       "params": [
+        "19:40"
+       ],
+       "time": "19:40"
+      },
+      {
+       "message": "CHECK IN",
+       "params": [
+        "35 ",
+        "36 "
+       ],
+       "time": "17:41:18"
+      },
+      {
+       "message": "CHECK IN CLOSED",
+       "params": [],
+       "time": "19:02:04"
+      },
+      {
+       "message": "ID Control",
+       "params": [
+        "5,6"
+       ],
+       "time": "18:42:55"
+      },
+      {
+       "message": "GATE CLOSED",
+       "params": [],
+       "time": "19:46:14"
+      },
+      {
+       "message": "Ready For Departure",
+       "params": [],
+       "time": "19:46:17"
+      },
+      {
+       "message": "DEPARTED",
+       "params": [
+        "20:08"
+       ],
+       "time": "20:08"
+      }
+     ],
+     "description": "DEPARTED (20:08)",
+     "gate": [
+      "9"
+     ],
+     "counter": [
+      "35",
+      "36"
+     ],
+     "authenticate": [
+      "5",
+      "6"
+     ],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193198,
+     "airline": "Raimon",
+     "airlineIata": "RAI",
+     "airlineIcao": "RAI",
+     "flightNumber": "7544",
+     "city": "Yazd",
+     "date": "2026-12-29T08:35:00+03:30",
+     "day": "Tuesday",
+     "time": "08:35",
+     "realTime": "10:16",
+     "delayTime": "09:40",
+     "status": [
+      {
+       "message": "Delayed Until",
+       "params": [
+        "09:40"
+       ],
+       "time": "09:40"
+      },
+      {
+       "message": "CHECK IN",
+       "params": [
+        "25 "
+       ],
+       "time": "08:17:20"
+      },
+      {
+       "message": "CHECK IN CLOSED",
+       "params": [],
+       "time": "09:20:39"
+      },
+      {
+       "message": "ID Control",
+       "params": [
+        "3,4"
+       ],
+       "time": "08:22:11"
+      },
+      {
+       "message": "GATE CLOSED",
+       "params": [],
+       "time": "09:55:05"
+      },
+      {
+       "message": "Ready For Departure",
+       "params": [],
+       "time": "09:55:11"
+      },
+      {
+       "message": "DEPARTED",
+       "params": [
+        "10:16"
+       ],
+       "time": "10:16"
+      }
+     ],
+     "description": "DEPARTED (10:16)",
+     "gate": [
+      "2"
+     ],
+     "counter": [
+      "25"
+     ],
+     "authenticate": [
+      "3",
+      "4"
+     ],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193224,
+     "airline": "Ata",
+     "airlineIata": "TBZ",
+     "airlineIcao": "TBZ",
+     "flightNumber": "5653",
+     "city": "Isfahan",
+     "date": "2026-12-29T12:30:00+03:30",
+     "day": "Tuesday",
+     "time": "12:30",
+     "realTime": "13:34",
+     "delayTime": "13:00",
+     "status": [
+      {
+       "message": "Delayed Until",
+       "params": [
+        "13:00"
+       ],
+       "time": "13:00"
+      },
+      {
+       "message": "CHECK IN",
+       "params": [
+        "33 ",
+        "34 "
+       ],
+       "time": "10:58:13"
+      },
+      {
+       "message": "CHECK IN CLOSED",
+       "params": [],
+       "time": "12:19:03"
+      },
+      {
+       "message": "ID Control",
+       "params": [
+        "5,6"
+       ],
+       "time": "11:14:47"
+      },
+      {
+       "message": "GATE CLOSED",
+       "params": [],
+       "time": "13:12:11"
+      },
+      {
+       "message": "Ready For Departure",
+       "params": [],
+       "time": "13:12:24"
+      },
+      {
+       "message": "DEPARTED",
+       "params": [
+        "13:34"
+       ],
+       "time": "13:34"
+      }
+     ],
+     "description": "DEPARTED (13:34)",
+     "gate": [
+      "10"
+     ],
+     "counter": [
+      "33",
+      "34"
+     ],
+     "authenticate": [
+      "5",
+      "6"
+     ],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193289,
+     "airline": "Taban",
+     "airlineIata": "TBN",
+     "airlineIcao": "TBN",
+     "flightNumber": "6262",
+     "city": "Tehran",
+     "date": "2026-12-29T14:00:00+03:30",
+     "day": "Tuesday",
+     "time": "14:00",
+     "realTime": "15:06",
+     "delayTime": null,
+     "status": [
+      {
+       "message": "Delayed",
+       "params": [],
+       "time": null
+      },
+      {
+       "message": "CHECK IN",
+       "params": [
+        "43 ",
+        "44 "
+       ],
+       "time": "13:17:32"
+      },
+      {
+       "message": "CHECK IN CLOSED",
+       "params": [],
+       "time": "13:11:42"
+      },
+      {
+       "message": "ID Control",
+       "params": [
+        "5,6"
+       ],
+       "time": "13:34:34"
+      },
+      {
+       "message": "Ready For Departure",
+       "params": [],
+       "time": "14:48:31"
+      },
+      {
+       "message": "DEPARTED",
+       "params": [
+        "15:06"
+       ],
+       "time": "15:06"
+      }
+     ],
+     "description": "DEPARTED (15:06)",
+     "gate": [
+      "1"
+     ],
+     "counter": [
+      "43",
+      "44"
+     ],
+     "authenticate": [
+      "5",
+      "6"
+     ],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193080,
+     "airline": "Fly Sepehran",
+     "airlineIata": "SHI",
+     "airlineIcao": "SHI",
+     "flightNumber": "4365",
+     "city": "Mashhad",
+     "date": "2026-12-29T14:05:00+03:30",
+     "day": "Tuesday",
+     "time": "14:05",
+     "realTime": "14:16",
+     "delayTime": null,
+     "status": [
+      {
+       "message": "CHECK IN",
+       "params": [
+        "2 ",
+        "3 ",
+        "4 "
+       ],
+       "time": "12:35:56"
+      },
+      {
+       "message": "ID Control",
+       "params": [
+        "3,4"
+       ],
+       "time": "13:08:56"
+      },
+      {
+       "message": "GATE",
+       "params": [
+        "8"
+       ],
+       "time": "13:35:40"
+      },
+      {
+       "message": "Ready For Departure",
+       "params": [],
+       "time": "13:53:24"
+      },
+      {
+       "message": "DEPARTED",
+       "params": [
+        "14:16"
+       ],
+       "time": "14:16"
+      }
+     ],
+     "description": "DEPARTED (14:16)",
+     "gate": [
+      "8"
+     ],
+     "counter": [
+      "2",
+      "3",
+      "4"
+     ],
+     "authenticate": [
+      "3",
+      "4"
+     ],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193121,
+     "airline": "Mehr",
+     "airlineIata": "MEH",
+     "airlineIcao": "MEH",
+     "flightNumber": "4203",
+     "city": "Tehran",
+     "date": "2026-12-29T14:15:00+03:30",
+     "day": "Tuesday",
+     "time": "14:15",
+     "realTime": "14:32",
+     "delayTime": null,
+     "status": [
+      {
+       "message": "CHECK IN",
+       "params": [
+        "37 ",
+        "38",
+        "36 "
+       ],
+       "time": "13:10:37"
+      },
+      {
+       "message": "CHECK IN CLOSED",
+       "params": [],
+       "time": "14:01:18"
+      },
+      {
+       "message": "ID Control",
+       "params": [
+        "5,6"
+       ],
+       "time": "13:09:58"
+      },
+      {
+       "message": "GATE",
+       "params": [
+        "9"
+       ],
+       "time": "14:04:37"
+      },
+      {
+       "message": "Ready For Departure",
+       "params": [],
+       "time": "14:13:07"
+      },
+      {
+       "message": "DEPARTED",
+       "params": [
+        "14:32"
+       ],
+       "time": "14:32"
+      }
+     ],
+     "description": "DEPARTED (14:32)",
+     "gate": [
+      "9"
+     ],
+     "counter": [
+      "37",
+      "38",
+      "36"
+     ],
+     "authenticate": {
+      "0": "5",
+      "2": "6"
+     },
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    },
+    {
+     "flightId": 193461,
+     "airline": "Lad Airways",
+     "airlineIata": "LMB",
+     "airlineIcao": "LMB",
+     "flightNumber": "2009",
+     "city": "Tehran",
+     "date": "2026-12-31T14:45:00+03:30",
+     "day": "Thursday",
+     "time": "14:45",
+     "realTime": null,
+     "delayTime": null,
+     "status": [
+      {
+       "message": "On Time",
+       "params": [],
+       "time": null
+      }
+     ],
+     "description": "On Time",
+     "gate": [],
+     "counter": [],
+     "authenticate": [],
+     "baggage": [],
+     "trash": false,
+     "live": false,
+     "flightRadar": null
+    }
+   ]
+  }
+ }
+}

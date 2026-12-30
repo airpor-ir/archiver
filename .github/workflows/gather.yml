@@ -1,0 +1,57 @@
+name: Gather aircraft
+
+# Once a day, for all archives: reads adsb.lol's history of the day before, which is published around 03:30 UTC,
+# and asks Flightradar24 about the flights nobody named an aircraft for. Days that were not read yet are caught
+# up on, so the second run mostly matters when the first one came too early or failed.
+on:
+  schedule:
+    - cron: "40 4 * * *"
+    - cron: "40 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gather
+  cancel-in-progress: false
+
+jobs:
+  gather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync --no-dev
+
+      # What was read is stored even if a later part fails, so the job fails at the end instead.
+      - name: Gather
+        id: gather
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run --no-sync python -m board_archive gather
+
+      - name: Commit and Push Changes
+        run: |
+          if [ ! -d legs ] || [ -z "$(git status --porcelain -- legs)" ]; then
+            echo "No changes"
+            exit 0
+          fi
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add legs
+          git commit -m "Update legs - $(date -u +'%Y/%m/%d')"
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+      - name: Fail if a day could not be read
+        if: steps.gather.outcome == 'failure'
+        run: |
+          echo "::error::Reading adsb.lol failed; see the 'Gather' step."
+          exit 1

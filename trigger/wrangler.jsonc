@@ -1,0 +1,9 @@
+{
+  "name": "airpor-ir-poll-trigger",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // One minute after ika-poll-trigger, which reads the same hours for ika-archive.
+  "triggers": { "crons": ["1-59/10 * * * *"] },
+  "workers_dev": false,
+  "observability": { "enabled": true }
+}
