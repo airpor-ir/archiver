@@ -1,8 +1,8 @@
 """The board of the Iran Airports Company, https://fids.airport.ir, which has one page for each airport.
 
 The page holds up to four tables: ``input`` and ``output`` (domestic arrivals and departures), and at some
-airports ``internal`` and ``external`` (international arrivals and departures). They list today's flights,
-also those that are done, and tomorrow's.
+airports ``internal`` and ``external`` (international arrivals and departures). They list the
+flights from about 12 hours ago, also those that are done, to about 18 hours ahead.
 
 What to know about it:
 
