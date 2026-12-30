@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 import urllib.error
 import urllib.request
 from collections import defaultdict
@@ -234,7 +235,9 @@ def load_aircraft(archive: Archive, day: date) -> Day:
 def fetch_raw(repo: str, path: str, *, timeout: float = 30.0) -> str | None:
     """A file on the main branch of a repository of the organization, or ``None`` if there is none."""
     url = f"{RAW}/{OWNER}/{repo}/main/{path}"
-    for attempt in range(3):
+    for attempt in range(5):
+        # A connection that was refused needs a moment: 0, 2, 4, 8, 16 seconds.
+        time.sleep(2**attempt if attempt else 0)
         try:
             request = urllib.request.Request(url, headers={"User-Agent": user_agent()})
             with urllib.request.urlopen(request, timeout=timeout) as response:

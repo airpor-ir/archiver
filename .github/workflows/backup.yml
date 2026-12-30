@@ -75,4 +75,4 @@ jobs:
           ZENODO_DEPOSITION_ID: ${{ vars.ZENODO_DEPOSITION_ID }}
           ZENODO_URL: ${{ vars.ZENODO_URL }}
           CREATE: ${{ inputs.zenodo_create && '--create' || '' }}
-        run: uv run --no-sync python -m board_archive backup zenodo --dir "$GITHUB_WORKSPACE/backup" $CREATE
+        run: uv run --no-sync python -m board_archive backup zenodo --dir "$GITHUB_WORKSPACE/backup" ${CREATE:+"$CREATE"}

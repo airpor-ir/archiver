@@ -1,7 +1,13 @@
+import io
 import json
+import urllib.error
 from datetime import date, datetime
 
+import pytest
+
+from board_archive import aircraft
 from board_archive.aircraft import (
+    AircraftError,
     Leg,
     distance,
     dump_legs,
@@ -181,3 +187,23 @@ def test_gather_reads_once_and_asks_only_about_the_rest(tmp_path):
     assert gather(tmp_path, today, **arguments)
     assert DAY not in read and asked == ["IRM3"]
     assert json.loads((tmp_path / "legs/sources").read_text()) == {"day": "2026-12-30"}
+
+
+def test_a_refused_connection_is_tried_again(monkeypatch):
+    answers = [urllib.error.URLError("refused"), urllib.error.URLError("refused"), io.BytesIO(b"text")]
+    waits = []
+
+    def urlopen(request, timeout):
+        answer = answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    monkeypatch.setattr(aircraft.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(aircraft.time, "sleep", waits.append)
+    assert aircraft.fetch_raw("mhd-archive", "x") == "text" and waits == [0, 2, 4]
+    answers[:] = [urllib.error.HTTPError("", 404, "", None, None)]
+    assert aircraft.fetch_raw("mhd-archive", "x") is None
+    answers[:] = [urllib.error.URLError("refused")] * 5
+    with pytest.raises(AircraftError):
+        aircraft.fetch_raw("mhd-archive", "x")
