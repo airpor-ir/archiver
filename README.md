@@ -65,7 +65,7 @@ The archives call the workflows on `main` here, so a change here reaches all of 
 
 **The trigger.** GitHub starts only a few of the scheduled runs, so the Cloudflare Worker in [`trigger`](trigger) starts
 every `poll.yml` every 10 minutes. It needs a fine-grained GitHub token of the organization with **Actions: Read and
-write** as its `GITHUB_TOKEN` secret. If the token expires, `watch.yml` fails. Run `npm install` and
+write** as its `GITHUB_TOKEN` secret. [`trigger/set-token.sh`](trigger/set-token.sh) sets it. If the token expires, `watch.yml` fails. Run `npm install` and
 `npx cf deploy` in that directory after changing it or `airports.json`.
 
 **Secrets**, set for the organization: `BOARD_PROXY`, an HTTP proxy in Iran (`http://user:password@host:port`), since
