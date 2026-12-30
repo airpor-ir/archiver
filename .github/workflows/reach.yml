@@ -1,0 +1,23 @@
+name: Reach the boards
+
+# Whether GitHub's runners can read the boards directly. Run by hand.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  reach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [1, 2, 3]
+    steps:
+      - run: |
+          for try in 1 2 3; do
+            for url in https://fids.airport.ir/2/ https://fids.airport.ir/1/ https://kishairport.ir/api/flight-info http://185.145.187.7:8080/Airports/Fids/PersianArrival https://www.ikac.ir/; do
+              curl -sSL -m 25 -A "Mozilla/5.0 (compatible; flight-board-archiver/1.0)" -o /tmp/out -w "try $try %{http_code} %{size_download} %{time_total}s $url\n" "$url" 2>&1 || true
+            done
+          done
