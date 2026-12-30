@@ -49,11 +49,10 @@ jobs:
       - name: Install Dependencies
         run: uv sync --no-dev
 
-      # BOARD_PROXY is only needed if a site stops answering from outside Iran. Python's urllib picks it up.
+      # fids.airport.ir refuses visitors from outside Iran, so it is read through a proxy in Tehran.
       - name: Read the board
         env:
-          HTTPS_PROXY: ${{ secrets.BOARD_PROXY }}
-          HTTP_PROXY: ${{ secrets.BOARD_PROXY }}
+          BOARD_PROXY: ${{ secrets.BOARD_PROXY }}
         run: uv run --no-sync python -m board_archive poll
 
       - name: Verify archive

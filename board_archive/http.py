@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import http.client
 import os
 import re
@@ -48,10 +49,13 @@ class _SameSiteRedirects(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def open_url(request: urllib.request.Request, timeout: float) -> Any:
+def open_url(request: urllib.request.Request, timeout: float, proxy: str | None = None) -> Any:
     # Mozilla's current list of authorities. That of the system may lack Certum's root, which signs airport.ir.
     secure = urllib.request.HTTPSHandler(context=ssl.create_default_context(cafile=certifi.where()))
-    return urllib.request.build_opener(_SameSiteRedirects, secure).open(request, timeout=timeout)
+    handlers: list[Any] = [_SameSiteRedirects, secure]
+    if proxy:
+        handlers.append(urllib.request.ProxyHandler({"http": proxy, "https": proxy}))
+    return urllib.request.build_opener(*handlers).open(request, timeout=timeout)
 
 
 _IP_ADDRESS = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b|(?<![\w:])(?:[0-9a-f]{0,4}:){3,7}[0-9a-f]{0,4}(?![\w:])", re.I)
@@ -68,6 +72,7 @@ def fetch(
     *,
     data: dict[str, Any] | None = None,
     headers: dict[str, str] | None = None,
+    proxy: str | None = None,
     timeout: float = 30.0,
     retries: int = 3,
     backoff: float = 5.0,
@@ -80,12 +85,15 @@ def fetch(
             time.sleep(backoff * 2 ** (attempt - 1))
         answer = ""
         try:
-            request = urllib.request.Request(url, data=body, headers={"User-Agent": user_agent(), **(headers or {})})
-            with open_url(request, timeout) as response:
-                text = response.read().decode("utf-8")
+            sent = {"User-Agent": user_agent(), "Accept-Encoding": "gzip", **(headers or {})}
+            with open_url(urllib.request.Request(url, data=body, headers=sent), timeout, proxy) as response:
+                content = response.read()
+                if response.headers.get("Content-Encoding") == "gzip":
+                    content = gzip.decompress(content)
+                text = content.decode("utf-8")
                 answer = f"; HTTP {response.status}, {len(text)} characters: {ascii(without_addresses(text)[:300])}"
             return parse(text)
-        except (BoardError, OSError, http.client.HTTPException, UnicodeDecodeError) as failure:
+        except (BoardError, OSError, EOFError, http.client.HTTPException, UnicodeDecodeError) as failure:
             error = failure
         print(
             f"attempt {attempt + 1} of {retries}: {without_addresses(str(error))}{answer}", file=sys.stderr, flush=True

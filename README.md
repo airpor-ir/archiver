@@ -67,8 +67,9 @@ The archives call the workflows on `main` here, so a change here reaches all of 
 every `poll.yml` every 10 minutes. It needs a fine-grained GitHub token of the organization with **Actions: Read and
 write** as its `GITHUB_TOKEN` secret. If the token expires, `watch.yml` fails.
 
-**Secrets**, all optional, set for the organization: `IA_ACCESS_KEY`, `IA_SECRET_KEY`, `ZENODO_TOKEN` and `SWH_TOKEN` for the
-backups, and `BOARD_PROXY`, an HTTP proxy to read the boards through if they stop answering from outside Iran.
+**Secrets**, set for the organization: `BOARD_PROXY`, an HTTP proxy in Iran (`http://user:password@host:port`), since
+fids.airport.ir refuses visitors from abroad. The proxy only has to open `fids.airport.ir:443`. `IA_ACCESS_KEY`,
+`IA_SECRET_KEY`, `ZENODO_TOKEN` and `SWH_TOKEN` are optional, for the backups.
 
 ## Development
 

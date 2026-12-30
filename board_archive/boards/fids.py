@@ -14,12 +14,15 @@ What to know about it:
 - A status holds several parts, with their times: ``تخمین نشست 12:40 | نشست12:39 | پایان دریافت بار``. The "actual
   time" column repeats the first of those times, which may be the estimate, so the times come from the status.
 - A field without a value sometimes shows its name in the template, such as ``$register``.
+- **It refuses visitors from outside Iran** (HTTP 403, "Access denied"), so the workflows read it through the
+  proxy in ``BOARD_PROXY``. Kish and Qeshm do not mind.
 - An airport number that does not exist gives a page without any table.
 """
 
 from __future__ import annotations
 
 import html
+import os
 import re
 from datetime import datetime, timedelta
 
@@ -71,7 +74,7 @@ REMARKS = {
 
 
 def read(airport: Airport, moment: datetime, timeout: float = 30.0) -> Board:
-    return fetch(airport.page, lambda text: parse(text, moment), timeout=timeout)
+    return fetch(airport.page, lambda text: parse(text, moment), timeout=timeout, proxy=os.environ.get("BOARD_PROXY") or None)
 
 
 def parse(text: str, moment: datetime) -> Board:
