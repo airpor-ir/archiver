@@ -92,7 +92,7 @@ def test_airport_without_flights(make_archive):
     assert archive.days() == [] and len(archive.load_readings(DAY)) == 2
     assert verify(archive).ok and aggregate(archive) == []
     names = {path.name for path in artifacts(archive, archive.root / "artifact")}
-    assert names == {"flights.csv", "changes.csv"}
+    assert names == {"flights.csv", "changes.csv", "aircraft.csv"}
 
 
 def test_both_calendars_and_release_files(make_archive):
@@ -104,7 +104,7 @@ def test_both_calendars_and_release_files(make_archive):
     header, line = files["flights.csv"].read_text().splitlines()
     values = dict(zip(header.split(","), line.split(",")))
     assert values["id"] == "IRM1" and values["date_jalali"] == "1405-10-09" and values["airport_fa"] == "تهران"
-    assert values["board_registration"] == "EP-MOH" and values["registration"] == ""
+    assert values["board_registration"] == "EP-MOH" and "registration" not in values
     assert list(json.loads(files["jalali_7days.min.json"].read_text())) == ["1405/10/09"]
 
 

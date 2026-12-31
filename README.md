@@ -50,6 +50,23 @@ the ones here. The archive this grew out of is [erfnzdeh/ika-archive](https://gi
 Three boards serve them: [fids.airport.ir](https://fids.airport.ir/) of the Iran Airports Company, and the airports' own
 at Kish and Qeshm. Each has a module in [`board_archive/boards`](board_archive/boards) that says what to know about it.
 
+## The dataset of all airports
+
+[`dataset`](dataset) describes one dataset of all the archives, IKA's included. `dataset.yml` builds it every night from
+their release files and puts it in the [`dataset` release](https://github.com/airpor-ir/archiver/releases/tag/dataset):
+
+```text
+https://github.com/airpor-ir/archiver/releases/latest/download/flights.parquet
+```
+
+`flights`, `changes`, `aircraft` and `airports` are there as `.parquet` and as `.csv`. The workflow also sends it to
+Hugging Face (every night) and Kaggle (every Monday), once these are set for this repository:
+
+- **Hugging Face:** the `HF_TOKEN` secret, a token that may write to the dataset, and the `HF_DATASET` variable, such as
+  `name/iran-flight-boards`. The first upload creates it.
+- **Kaggle:** the `KAGGLE_API_TOKEN` secret, from [kaggle.com/settings/api](https://www.kaggle.com/settings/api), and the
+  `KAGGLE_DATASET` variable, such as `name/iran-flight-boards`. Then run the workflow once by hand with `kaggle_create` ticked.
+
 ## How it works
 
 | Workflow | Runs in | When | What |
@@ -59,6 +76,7 @@ at Kish and Qeshm. Each has a module in [`board_archive/boards`](board_archive/b
 | `aircraft.yml` | each archive | twice a day | matches flights to aircraft |
 | `backup.yml` | each archive | weekly, monthly | copies the archive to Software Heritage, the Internet Archive and Zenodo |
 | `gather.yml` | here | once a day | writes [`legs`](legs): what adsb.lol and Flightradar24 heard of the flights on all boards |
+| `dataset.yml` | here | after the daily builds | puts all archives together into one dataset and publishes it |
 | `watch.yml` | here | hourly | fails if a board was hardly read in the last three hours |
 
 The archives call the workflows on `main` here, so a change here reaches all of them at their next run.
@@ -88,6 +106,8 @@ uv run python -m board_archive artifacts             # write the release files t
 uv run python -m board_archive backup snapshot       # write a backup snapshot to backup/
 ```
 
+`uv run python -m board_archive dataset`, in this repository, writes the dataset of all airports to `_dataset/`.
+
 The README and workflows of the archives are written from [`templates`](templates). After changing a template, or
 adding an airport to [`airports.json`](airports.json), run this with all archives checked out in one directory, then
 commit in each:
@@ -98,6 +118,6 @@ uv run python -m board_archive scaffold ..
 
 ## License
 
-The code is under the MIT license. The files in `legs` come from [adsb.lol](https://www.adsb.lol/), under the
+The code is under the MIT license. The dataset has [its own licenses](dataset/README.md#license). The files in `legs` come from [adsb.lol](https://www.adsb.lol/), under the
 [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/), and from
 [Flightradar24](https://www.flightradar24.com/), under its own terms. Each line names its source.
