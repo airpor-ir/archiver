@@ -113,6 +113,17 @@ def test_the_card_describes_every_column_and_has_no_blanks(tmp_path):
         assert f"`{column}`" in text, column
 
 
+def test_kaggle_gets_a_cover_and_a_notebook(tmp_path):
+    build(tmp_path, get=releases(), dataset_id="name/flights")
+    cover = (tmp_path / "kaggle/dataset-cover-image.png").read_bytes()
+    width, height = (int.from_bytes(cover[start : start + 4], "big") for start in (16, 20))
+    assert width == 2 * height >= 560  # Kaggle's header, uncropped
+    metadata = json.loads((tmp_path / "notebook/kernel-metadata.json").read_text(encoding="utf-8"))
+    assert metadata["dataset_sources"] == ["name/flights"] and metadata["is_private"] == "false"
+    assert metadata["id"] == "name/" + metadata["title"].lower().replace(" ", "-")
+    assert (tmp_path / "notebook" / metadata["code_file"]).is_file()
+
+
 def test_kaggle_gets_whole_paragraphs():
     text = "# A\ntext\n\none\ntwo\n\n- item\n  goes on\n- next\n\n| a |\n|---|\n| b |\n\n```python\nx = 1\ny = 2\n```\n`c` and\nd\n"
     assert dataset.unwrapped(text) == (
