@@ -1,5 +1,12 @@
 # Airport flight board archiver
 
+[![Tests](https://github.com/airpor-ir/archiver/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/airpor-ir/archiver/actions/workflows/tests.yml)
+[![Dataset build](https://github.com/airpor-ir/archiver/actions/workflows/dataset.yml/badge.svg?branch=main)](https://github.com/airpor-ir/archiver/actions/workflows/dataset.yml)
+[![Rows in the dataset](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdatasets-server.huggingface.co%2Fsize%3Fdataset%3DP14H%2Firan-flight-boards&query=%24.size.dataset.num_rows&label=dataset%20rows&color=brightgreen)](https://huggingface.co/datasets/P14H/iran-flight-boards)
+[![Dataset on Hugging Face](https://img.shields.io/badge/Hugging%20Face-dataset-FFD21E?logo=huggingface)](https://huggingface.co/datasets/P14H/iran-flight-boards)
+[![Dataset on Kaggle](https://img.shields.io/badge/Kaggle-dataset-20BEFF?logo=kaggle)](https://www.kaggle.com/datasets/erfanzadeh/iran-flight-boards)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+
 The code shared by the flight board archives of Iran's airports. Each airport has its own repository in
 [airpor-ir](https://github.com/airpor-ir) with its data, a README that describes the files, and short workflows that call
 the ones here. The archive this grew out of is [erfnzdeh/ika-archive](https://github.com/erfnzdeh/ika-archive).
