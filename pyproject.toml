@@ -14,6 +14,15 @@ dependencies = [
 [dependency-groups]
 dev = [
     "pytest>=8.0",
+    { include-group = "dataset" },
+]
+# For the dataset of all airports: building it, and sending it to Hugging Face and Kaggle.
+dataset = [
+    "pyarrow>=20.0",
+]
+publish = [
+    "huggingface-hub>=1.0",
+    "kaggle>=2.0",
 ]
 
 [tool.uv]

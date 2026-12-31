@@ -1,0 +1,73 @@
+name: Dataset of all airports
+
+# Every night, after the daily builds of the archives: puts their release files together into one dataset, replaces
+# the files of the `dataset` release, and sends it to Hugging Face, and on Mondays to Kaggle. A site whose secret or
+# variable is not set is skipped with a warning (see the README).
+on:
+  schedule:
+    - cron: "30 23 * * *" # 03:00 in Tehran
+  workflow_dispatch:
+    inputs:
+      kaggle_create:
+        type: boolean
+        description: "Kaggle: make the dataset (once, before the first update)"
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dataset
+  cancel-in-progress: false
+
+jobs:
+  dataset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_DATASET: ${{ vars.HF_DATASET }}
+      KAGGLE_DATASET: ${{ vars.KAGGLE_DATASET }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync --no-dev --group dataset --group publish
+
+      - name: Build the dataset
+        id: build
+        run: uv run --no-sync python -m board_archive dataset
+
+      - name: Replace the files of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          notes="Every airport in one dataset, updated every night. The [dataset card](https://github.com/$GH_REPO/blob/main/dataset/README.md) describes it and its licenses."
+          gh release view dataset > /dev/null 2>&1 ||
+            gh release create dataset --title "Dataset of all airports" --notes "$notes" --latest
+          gh release upload dataset _dataset/files/* --clobber
+
+      - name: Send it to Hugging Face
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ] || [ -z "$HF_DATASET" ]; then
+            echo "::warning::Hugging Face skipped: HF_TOKEN or HF_DATASET is not set"
+            exit 0
+          fi
+          uv run --no-sync hf upload "$HF_DATASET" _dataset/huggingface . --repo-type dataset \
+            --commit-message "Update to $(TZ=Asia/Tehran date +%F)"
+
+      - name: Send it to Kaggle
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          CREATE: ${{ inputs.kaggle_create }}
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ] || [ -z "$KAGGLE_DATASET" ]; then
+            echo "::warning::Kaggle skipped: KAGGLE_API_TOKEN or KAGGLE_DATASET is not set"
+          elif [ "$CREATE" = true ]; then
+            uv run --no-sync kaggle datasets create -p _dataset/kaggle --public
+          elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$(date -u +%u)" = 1 ]; then
+            uv run --no-sync kaggle datasets version -p _dataset/kaggle -m "Update to $(TZ=Asia/Tehran date +%F)"
+          fi

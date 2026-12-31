@@ -45,6 +45,8 @@ def main(argv: list[str] | None = None) -> int:
     # These are for the archiver repository itself, not for one archive.
     commands.add_parser("gather", help="gather what adsb.lol and Flightradar24 heard, for all archives")
     commands.add_parser("fresh", help="fail if any archive was hardly read in the last hours")
+    dataset = commands.add_parser("dataset", help="put the release files of all archives together into one dataset")
+    dataset.add_argument("--out", type=Path, help="the output directory (default: _dataset/ in this repository)")
     scaffold = commands.add_parser("scaffold", help="write the README, workflows and settings of every archive")
     scaffold.add_argument("out", type=Path, help="the directory that holds the archive repositories")
 
@@ -158,6 +160,19 @@ def _fresh(archive: Archive, args: argparse.Namespace) -> int:
     if stale:
         print(f"::error::hardly read any more: {', '.join(stale)}. Check the trigger, its token and their Poll runs.")
     return 1 if stale else 0
+
+
+def _dataset(archive: Archive, args: argparse.Namespace) -> int:
+    from .dataset import DatasetError, build
+
+    try:
+        rows = build(args.out or CODE_ROOT / "_dataset", dataset_id=os.environ.get("KAGGLE_DATASET", ""))
+    except DatasetError as error:
+        print(f"::error::{error}", file=sys.stderr)
+        return 1
+    active = [row for row in rows if row["flights"] != "0"]
+    print(f"{sum(int(row['flights']) for row in active):,} flights at {len(active)} of {len(rows)} airports")
+    return 0
 
 
 def _scaffold(archive: Archive, args: argparse.Namespace) -> int:
