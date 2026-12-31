@@ -238,8 +238,49 @@ def card(rows: list[Row], text: str) -> str:
     return text
 
 
+def unwrapped(text: str) -> str:
+    """Markdown with every paragraph and list item on one line, since Kaggle shows a line break as one."""
+    lines: list[str] = []
+    code = False
+    for line in text.splitlines():
+        fence = line.startswith("```")
+        starts_block = fence or re.match(r"\s*([-*>|#<]|\d+\. )", line)
+        # Text goes on from a paragraph or a list item, but not from a table, a heading, a tag or code.
+        follows = lines and lines[-1].strip() and not re.match(r"[|#<]|```|---", lines[-1])
+        if not code and line.strip() and not starts_block and follows:
+            lines[-1] += " " + line.strip()
+        else:
+            lines.append(line)
+        code ^= fence
+    return "\n".join(lines)
+
+
+def column_descriptions(text: str, table: str) -> dict[str, str]:
+    """What the card says about each column, from the table under the heading of that name."""
+    section = re.search(rf"^### `{table}`\n(.*?)(?=^##)", text, flags=re.S | re.M)
+    rows = re.findall(r"^\| (`.+?`) \| (.+) \|$", section[1] if section else "", flags=re.M)
+    return {name: meaning.replace("`", "") for names, meaning in rows for name in re.findall(r"`(\w+)`", names)}
+
+
+def file_descriptions(text: str) -> dict[str, str]:
+    rows = re.findall(r"^\| `(\w+)` \| (.+) \|$", text.split("## Files", 1)[-1].split("###", 1)[0], flags=re.M)
+    return {name: re.sub(r"\*\*|`|\[(.+?)\]\(.*?\)", r"\1", meaning) for name, meaning in rows}
+
+
+def kaggle_type(column: str) -> str:
+    if column in LOCAL_TIMES or column in MOMENTS or column in DATES:
+        return "datetime"
+    return "integer" if column in COUNTS else "string"
+
+
 def kaggle_metadata(text: str, dataset_id: str) -> dict[str, Any]:
-    description = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S).strip()
+    files = file_descriptions(text)
+    resources = []
+    for name, columns in {**TABLES, "airports": AIRPORTS}.items():
+        meanings = column_descriptions(text, name)
+        fields = [{"name": key, "description": meanings.get(key, ""), "type": kaggle_type(key)} for key in columns]
+        resources.append({"path": f"{name}.csv", "description": f"One row is {files[name]}", "schema": {"fields": fields}})
+    description = unwrapped(re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S).strip())
     return {
         "title": "Iran Airport Flight Boards",
         "subtitle": "Flights, delays and every change on the boards of 39 airports, read every 10 min",
@@ -247,6 +288,7 @@ def kaggle_metadata(text: str, dataset_id: str) -> dict[str, Any]:
         "licenses": [{"name": "other"}],  # more than one; the description says which
         "keywords": ["aviation", "tabular", "time series analysis"],
         "description": description,
+        "resources": resources,
     }
 
 

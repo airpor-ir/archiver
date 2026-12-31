@@ -60,7 +60,8 @@ https://github.com/airpor-ir/archiver/releases/latest/download/flights.parquet
 ```
 
 `flights`, `changes`, `aircraft` and `airports` are there as `.parquet` and as `.csv`. The workflow also sends it to
-Hugging Face (every night) and Kaggle (every Monday), once these are set for this repository:
+[Hugging Face](https://huggingface.co/datasets/P14H/iran-flight-boards) (every night) and
+[Kaggle](https://www.kaggle.com/datasets/erfanzadeh/iran-flight-boards) (every Monday). These are set for this repository:
 
 - **Hugging Face:** the `HF_TOKEN` secret, a token that may write to the dataset, and the `HF_DATASET` variable, such as
   `name/iran-flight-boards`. The first upload creates it.
