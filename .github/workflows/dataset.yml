@@ -75,7 +75,8 @@ jobs:
           else
             exit 0
           fi
-          # Kaggle takes the descriptions of files and columns only for a version that is ready.
+          # Kaggle takes the rest of the metadata only for a version that is ready. It ignores the descriptions of
+          # columns (https://github.com/Kaggle/kaggle-cli/issues/1207); those were entered on the site.
           for _ in $(seq 1 20); do
             sleep 15
             status=$(uv run --no-sync kaggle datasets status "$KAGGLE_DATASET" || true)
@@ -83,3 +84,4 @@ jobs:
             case "$status" in *ready*) break ;; esac
           done
           uv run --no-sync kaggle datasets metadata --update -p _dataset/kaggle "$KAGGLE_DATASET"
+          uv run --no-sync kaggle kernels push -p _dataset/notebook

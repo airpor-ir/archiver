@@ -5,7 +5,8 @@ have. The files of an archive stay as they are; this only puts them together:
 
 - ``files/``: ``flights``, ``changes``, ``aircraft`` and ``airports``, each as CSV and as Parquet, for the release;
 - ``huggingface/``: the Parquet files with the dataset card (``dataset/README.md``);
-- ``kaggle/``: the CSV files with ``dataset-metadata.json``, which has the same card as its description.
+- ``kaggle/``: the CSV files with ``dataset-metadata.json``, which has the same card as its description, and the cover;
+- ``notebook/``: ``dataset/example.ipynb`` as a Kaggle notebook that reads the dataset there.
 
 The CSV files hold the text of the archives. In the Parquet files dates and times have types.
 """
@@ -35,6 +36,17 @@ from .http import user_agent
 
 HOME = "https://github.com/airpor-ir/archiver"
 CARD = CODE_ROOT / "dataset" / "README.md"
+COVER = CODE_ROOT / "dataset" / "cover.png"  # 2:1, for Kaggle
+NOTEBOOK = CODE_ROOT / "dataset" / "example.ipynb"
+
+SOURCES = """\
+The public flight boards of the airports, read every 10 minutes: [ikac.ir](https://www.ikac.ir/) for Imam Khomeini \
+Airport, [kishairport.ir](https://kishairport.ir/flight-information) for Kish, [padmco.com](https://padmco.com/arrivals/) \
+for Qeshm, and [fids.airport.ir](https://fids.airport.ir/) of the Iran Airports Company for the others. `airports.csv` has \
+the address of each board. The aircraft come from Mehrabad's board, [adsb.lol](https://www.adsb.lol/), \
+[AirLabs](https://airlabs.co/), [Flightradar24](https://www.flightradar24.com/) and \
+[Flightera](https://www.flightera.net/); the `sources` column says which. The code that reads them is at \
+[github.com/airpor-ir/archiver](https://github.com/airpor-ir/archiver)."""
 
 FLIGHTS = [
     "board", "direction", "id", "date", "date_jalali", "flight_number", "iata_code",
@@ -292,7 +304,27 @@ def kaggle_metadata(text: str, dataset_id: str) -> dict[str, Any]:
         "description": description,
         "resources": resources,
         "expectedUpdateFrequency": "weekly",
+        "userSpecifiedSources": SOURCES,
     }
+
+
+def notebook_metadata(dataset_id: str) -> dict[str, Any]:
+    owner = dataset_id.split("/")[0]
+    return {
+        "id": f"{owner}/iran-airport-flight-boards-first-look",  # Kaggle makes it from the title
+        "title": "Iran Airport Flight Boards First Look",
+        "code_file": NOTEBOOK.name,
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": "false",
+        "enable_gpu": "false",
+        "enable_internet": "false",
+        "dataset_sources": [dataset_id],
+    }
+
+
+def write_json(path: Path, value: Any) -> None:
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def build(out: Path, *, get: Fetch = fetch, dataset_id: str = "") -> list[Row]:
@@ -307,7 +339,7 @@ def build(out: Path, *, get: Fetch = fetch, dataset_id: str = "") -> list[Row]:
     rows = airport_rows(everything, tables["flights"])
     refuse_lost_boards(get(f"{HOME}/releases/latest/download/airports.csv"), rows)
 
-    folders = {name: out / name for name in ("files", "huggingface", "kaggle")}
+    folders = {name: out / name for name in ("files", "huggingface", "kaggle", "notebook")}
     for folder in folders.values():
         folder.mkdir(parents=True, exist_ok=True)
     for name, columns in {**TABLES, "airports": AIRPORTS}.items():
@@ -316,6 +348,8 @@ def build(out: Path, *, get: Fetch = fetch, dataset_id: str = "") -> list[Row]:
         shutil.copy(folders["files"] / f"{name}.csv", folders["kaggle"])
     text = card(rows, CARD.read_text(encoding="utf-8"))
     (folders["huggingface"] / "README.md").write_text(text, encoding="utf-8")
-    metadata = json.dumps(kaggle_metadata(text, dataset_id), ensure_ascii=False, indent=2)
-    (folders["kaggle"] / "dataset-metadata.json").write_text(metadata + "\n", encoding="utf-8")
+    write_json(folders["kaggle"] / "dataset-metadata.json", kaggle_metadata(text, dataset_id))
+    shutil.copy(COVER, folders["kaggle"] / "dataset-cover-image.png")  # the name Kaggle looks for
+    shutil.copy(NOTEBOOK, folders["notebook"])
+    write_json(folders["notebook"] / "kernel-metadata.json", notebook_metadata(dataset_id))
     return rows
