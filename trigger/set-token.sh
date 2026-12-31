@@ -42,4 +42,4 @@ fi
 VALUE=$(field "$NAME" value)
 [ -n "$VALUE" ] || { echo "Bitwarden has no $NAME."; exit 1; }
 cf workers secrets update GITHUB_TOKEN --worker "$WORKER" --type secret_text --text "$VALUE" >/dev/null
-echo "Copied from Bitwarden to the Worker $WORKER. It starts the polls at :01, :11, :21 and so on."
+echo "Copied from Bitwarden to the Worker $WORKER. trigger/src/timetable.js says what it starts and when."

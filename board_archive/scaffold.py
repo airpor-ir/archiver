@@ -16,20 +16,9 @@ from .store import write_text
 COPYRIGHT = "LICENSE"
 
 
-def _cron(minutes: int, days: str) -> str:
-    return f"{minutes % 60} {minutes // 60} {days}"
-
-
-def crons(position: int) -> dict[str, str]:
-    """The schedules of the archive at a position in the list, spread out so that they do not all start at once."""
-    return {
-        "POLL_CRON": f"{position % 10}-59/10 * * * *",
-        "DAILY_CRON": _cron(20 * 60 + 40 + position, "* * *"),  # 00:10 to 00:47 in Tehran
-        "AIRCRAFT_CRON_1": _cron(7 * 60 + 2 * position, "* * *"),  # after gather.yml
-        "AIRCRAFT_CRON_2": _cron(13 * 60 + 2 * position, "* * *"),
-        "WEEKLY_CRON": _cron(5 * position, "* * 1"),
-        "MONTHLY_CRON": _cron(4 * 60 + 5 * position, "2 * *"),
-    }
+def poll_cron(position: int) -> str:
+    """GitHub's schedule for the readings of the archive at a position in the list, so that they take turns."""
+    return f"{position % 10}-59/10 * * * *"
 
 
 def scaffold(airport: Airport, out: Path, code: Path) -> list[str]:
@@ -45,7 +34,7 @@ def scaffold(airport: Airport, out: Path, code: Path) -> list[str]:
         "PAGE": airport.page,
         "SITE": airport.site,
         "BOARD": (templates / "boards" / f"{airport.board}.md").read_text(encoding="utf-8").strip(),
-        **crons(list(airports()).index(airport.iata)),
+        "POLL_CRON": poll_cron(list(airports()).index(airport.iata)),
     }
 
     def filled(text: str) -> str:

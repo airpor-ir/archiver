@@ -10,7 +10,7 @@ name: Backup (shared)
 on:
   workflow_call:
     inputs:
-      target: # all, weekly, software-heritage or zenodo
+      target: # all, software-heritage or zenodo
         type: string
         required: true
       zenodo_create:
@@ -26,7 +26,7 @@ env:
 
 jobs:
   software-heritage:
-    if: contains(fromJSON('["all", "weekly", "software-heritage"]'), inputs.target)
+    if: contains(fromJSON('["all", "software-heritage"]'), inputs.target)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

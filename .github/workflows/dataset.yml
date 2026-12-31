@@ -3,11 +3,14 @@ name: Dataset of all airports
 # Every night, after the daily builds of the archives: puts their release files together into one dataset, replaces
 # the files of the `dataset` release, and sends it to Hugging Face, and on Mondays to Kaggle. A site whose secret or
 # variable is not set is skipped with a warning (see the README).
+# trigger/src/timetable.js says when it starts, and on which days Kaggle is updated too.
 on:
-  schedule:
-    - cron: "30 23 * * *" # 03:00 in Tehran
   workflow_dispatch:
     inputs:
+      kaggle:
+        type: boolean
+        description: "Kaggle: update the dataset too"
+        default: true
       kaggle_create:
         type: boolean
         description: "Kaggle: make the dataset (once, before the first update)"
@@ -63,6 +66,7 @@ jobs:
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           CREATE: ${{ inputs.kaggle_create }}
+          UPDATE: ${{ inputs.kaggle }}
         run: |
           if [ -z "$KAGGLE_API_TOKEN" ] || [ -z "$KAGGLE_DATASET" ]; then
             echo "::warning::Kaggle skipped: KAGGLE_API_TOKEN or KAGGLE_DATASET is not set"
@@ -70,7 +74,7 @@ jobs:
           fi
           if [ "$CREATE" = true ]; then
             uv run --no-sync kaggle datasets create -p _dataset/kaggle --public
-          elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$(date -u +%u)" = 1 ]; then
+          elif [ "$UPDATE" = true ]; then
             uv run --no-sync kaggle datasets version -p _dataset/kaggle -m "Update to $(TZ=Asia/Tehran date +%F)"
           else
             exit 0

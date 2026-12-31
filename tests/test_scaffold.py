@@ -4,7 +4,7 @@ from datetime import datetime
 
 from board_archive.airports import CODE_ROOT, airport_of, airports
 from board_archive.freshness import check
-from board_archive.scaffold import crons, scaffold
+from board_archive.scaffold import scaffold
 from board_archive.store import TEHRAN
 
 
@@ -23,18 +23,14 @@ def test_every_archive(tmp_path):
         assert json.loads((root / ".zenodo.json").read_text(encoding="utf-8"))["title"].startswith(airport.iata)
 
 
-def test_crons_are_valid_and_spread():
-    limits = (59, 23, 31, 12, 7)
-    seen = []
-    for position in range(len(airports())):
-        schedules = crons(position)
-        seen.append(schedules["DAILY_CRON"])
-        for cron in schedules.values():
-            parts = cron.split()
-            assert len(parts) == 5
-            for part, limit in zip(parts, limits):
-                assert all(int(number) <= limit for number in re.findall(r"\d+", part)), cron
-    assert len(set(seen)) == len(airports())
+def test_only_the_readings_have_a_schedule_on_github(tmp_path):
+    """The trigger starts everything. The readings also have GitHub's schedule, in case it stops."""
+    airport = airports()["MHD"]
+    scaffold(airport, tmp_path, CODE_ROOT)
+    workflows = {path.name: path.read_text(encoding="utf-8") for path in (tmp_path / ".github/workflows").iterdir()}
+    assert {name for name, text in workflows.items() if "schedule:" in text} == {"poll.yml"}
+    assert 'cron: "1-59/10 * * * *"' in workflows["poll.yml"]
+    assert all("workflow_dispatch:" in text for text in workflows.values())
 
 
 def test_freshness():
