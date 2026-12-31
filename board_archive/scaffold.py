@@ -45,7 +45,6 @@ def scaffold(airport: Airport, out: Path, code: Path) -> list[str]:
         "PAGE": airport.page,
         "SITE": airport.site,
         "BOARD": (templates / "boards" / f"{airport.board}.md").read_text(encoding="utf-8").strip(),
-        "ITEM_PREFIX": f"{airport.iata.lower()}-flight-board-archive",
         **crons(list(airports()).index(airport.iata)),
     }
 

@@ -2,14 +2,15 @@ name: Backup (shared)
 
 # Called by the backup.yml of every archive. Copies the archive outside GitHub, so it survives the repository or
 # the account:
-# - weekly: asks Software Heritage to crawl the repository, and uploads a snapshot (the repository as a zip, a git
-#   bundle with the full history, the release files) to the Internet Archive as its own item;
-# - monthly: publishes the same snapshot as a new version of the Zenodo record.
+# - weekly: asks Software Heritage to crawl the repository;
+# - monthly: publishes a snapshot (the repository as a zip, a git bundle with the full history, the release files) as
+#   a new version of the Zenodo record.
+# The Internet Archive gets all archives as one item, from backup-all.yml.
 # A target whose secrets are missing is skipped with a warning on the run's summary.
 on:
   workflow_call:
     inputs:
-      target: # all, weekly, software-heritage, internet-archive or zenodo
+      target: # all, weekly, software-heritage or zenodo
         type: string
         required: true
       zenodo_create:
@@ -43,7 +44,7 @@ jobs:
         run: uv run --no-sync python -m board_archive backup software-heritage
 
   snapshot:
-    if: inputs.target != 'software-heritage'
+    if: contains(fromJSON('["all", "zenodo"]'), inputs.target)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -58,17 +59,7 @@ jobs:
       - name: Write the snapshot
         working-directory: archive
         run: uv run --no-sync python -m board_archive backup snapshot --dir "$GITHUB_WORKSPACE/backup"
-      - name: Upload the snapshot to the Internet Archive
-        if: contains(fromJSON('["all", "weekly", "internet-archive"]'), inputs.target)
-        working-directory: archive
-        env:
-          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
-          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
-          IA_ITEM_PREFIX: ${{ vars.IA_ITEM_PREFIX }}
-          IA_COLLECTION: ${{ vars.IA_COLLECTION }}
-        run: uv run --no-sync python -m board_archive backup internet-archive --dir "$GITHUB_WORKSPACE/backup"
       - name: Publish the snapshot on Zenodo
-        if: ${{ !cancelled() && contains(fromJSON('["all", "zenodo"]'), inputs.target) }}
         working-directory: archive
         env:
           ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}

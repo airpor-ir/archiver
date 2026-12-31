@@ -35,9 +35,9 @@ def main(argv: list[str] | None = None) -> int:
     feeds = commands.add_parser("feeds", help="write the RSS feeds")
     feeds.add_argument("--out", type=Path, help="the output directory (default: _site/ in the archive)")
 
-    backup = commands.add_parser("backup", help="copy the archive to Zenodo, the Internet Archive or Software Heritage")
+    backup = commands.add_parser("backup", help="copy the archive to Zenodo or Software Heritage")
     backup.add_argument(
-        "target", choices=["snapshot", "zenodo", "internet-archive", "software-heritage"], help="what to do"
+        "target", choices=["snapshot", "zenodo", "software-heritage"], help="what to do"
     )
     backup.add_argument("--dir", type=Path, help="the snapshot directory (default: backup/ in the archive)")
     backup.add_argument("--create", action="store_true", help="zenodo: publish a new record from .zenodo.json")
@@ -47,11 +47,13 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("fresh", help="fail if any archive was hardly read in the last hours")
     dataset = commands.add_parser("dataset", help="put the release files of all archives together into one dataset")
     dataset.add_argument("--out", type=Path, help="the output directory (default: _dataset/ in this repository)")
+    backup_all = commands.add_parser("backup-all", help="copy all archives to the Internet Archive as one item")
+    backup_all.add_argument("--dir", type=Path, required=True, help="a new directory for the files")
     scaffold = commands.add_parser("scaffold", help="write the README, workflows and settings of every archive")
     scaffold.add_argument("out", type=Path, help="the directory that holds the archive repositories")
 
     args = parser.parse_args(argv)
-    return globals()[f"_{args.command}"](Archive(args.root), args)
+    return globals()[f"_{args.command.replace('-', '_')}"](Archive(args.root), args)
 
 
 def _positive_int(text: str) -> int:
@@ -175,6 +177,24 @@ def _dataset(archive: Archive, args: argparse.Namespace) -> int:
     return 0
 
 
+def _backup_all(archive: Archive, args: argparse.Namespace) -> int:
+    from .backup import BackupError, env
+    from .backup_all import make_snapshot, upload
+    from .dataset import DatasetError
+
+    access, secret = env("IA_ACCESS_KEY"), env("IA_SECRET_KEY")
+    if not access or not secret:
+        print("::warning::backup skipped: the IA_ACCESS_KEY and IA_SECRET_KEY secrets are not set")
+        return 0
+    try:
+        identifier = upload(make_snapshot(args.dir, datetime.now(TEHRAN)), access, secret)
+    except (BackupError, DatasetError) as error:
+        print(f"::error::backup failed: {error}", file=sys.stderr)
+        return 1
+    print(f"uploaded https://archive.org/details/{identifier}")
+    return 0
+
+
 def _scaffold(archive: Archive, args: argparse.Namespace) -> int:
     from .scaffold import scaffold
 
@@ -232,26 +252,7 @@ def _backup(archive: Archive, args: argparse.Namespace) -> int:
                 print(f"::notice::Set the ZENODO_DEPOSITION_ID repository variable to {record.get('id')}")
             return 0
 
-        access, secret = backup.env("IA_ACCESS_KEY"), backup.env("IA_SECRET_KEY")
-        if not access or not secret:
-            return skip("the IA_ACCESS_KEY and IA_SECRET_KEY secrets are not set")
-        identifier = backup.internet_archive(
-            backup.load_snapshot(directory),
-            access_key=access,
-            secret_key=secret,
-            airport=airport,
-            prefix=os.environ.get("IA_ITEM_PREFIX") or None,
-            collection=backup.env("IA_COLLECTION") or backup.IA_COLLECTION,
-        )
-        print(f"uploaded https://archive.org/details/{identifier}")
-        # The Wayback captures are a bonus: one that fails does not fail the backup.
-        for url in backup.wayback_urls(airport):
-            try:
-                answer = backup.wayback_save(url, access_key=access, secret_key=secret)
-                print(f"Wayback Machine capture of {url}: {answer.get('job_id') or answer.get('message')}")
-            except backup.BackupError as error:
-                print(f"::warning::Wayback Machine capture of {url} failed: {error}")
-        return 0
+        raise AssertionError(args.target)
     except backup.BackupError as error:
         print(f"::error::{args.target} backup failed: {error}", file=sys.stderr)
         return 1
