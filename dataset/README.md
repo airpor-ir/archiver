@@ -92,14 +92,39 @@ flights.groupby("board")["delay"].describe()
 
 ### `changes`
 
-`at` is the reading that showed the change, `field` a column of `flights`, and `from` and `to` its old and new value as text.
+| Column | Meaning |
+|---|---|
+| `board`, `date`, `direction`, `id` | the flight in `flights` |
+| `flight_number` | ICAO style, such as `IRB9791` |
+| `at` | the reading that showed the change |
+| `field` | the column of `flights` that changed |
+| `from`, `to` | its old and new value, as text |
 
 ### `aircraft`
 
-`registration` (tail number), `aircraft_type` (ICAO code), `icao24` (transponder address), `tracked_from` and `tracked_to` (when
-it was heard with this flight number), and `sources`, separated by `;`: `board THR`, `adsb.lol`, `airlabs`,
-`flightradar24`, `flightera`. Nothing is guessed: a flight that no source named is missing. It is filled in a day or
-more after the flight.
+| Column | Meaning |
+|---|---|
+| `board`, `date`, `direction`, `id` | the flight in `flights` |
+| `flight_number` | ICAO style, such as `IRB9791` |
+| `registration` | the tail number, such as `EP-MOH` |
+| `aircraft_type` | the ICAO type code, such as `A332` |
+| `icao24` | the address of the aircraft's transponder |
+| `tracked_from`, `tracked_to` | when it was heard with this flight number. Empty if a board named it |
+| `sources` | who named it, separated by `;`: `board THR`, `adsb.lol`, `airlabs`, `flightradar24`, `flightera` |
+
+Nothing is guessed: a flight that no source named is missing. It is filled in a day or more after the flight.
+
+### `airports`
+
+| Column | Meaning |
+|---|---|
+| `iata`, `icao` | the airport's codes. `iata` is `board` in the other tables |
+| `name_en`, `name_fa` | the airport |
+| `city_en`, `city_fa` | its city, as `airport_en` and `airport_fa` name it in most cases |
+| `board_url` | the board on the web |
+| `archive_url` | the archive with every reading and the full history |
+| `first_date`, `last_date` | the first and last day with flights here |
+| `flights` | how many flights are here |
 
 ## Before you use it
 
@@ -158,6 +183,10 @@ This project is not affiliated with the airports, the airlines or the Civil Avia
 
 Say which day you downloaded it, since it changes daily. The part of Imam Khomeini Airport has permanent versions with
 a DOI: [10.5281/zenodo.25013375](https://doi.org/10.5281/zenodo.25013375).
+
+The dataset is on [Hugging Face](https://huggingface.co/datasets/P14H/iran-flight-boards) and
+[Kaggle](https://www.kaggle.com/datasets/erfanzadeh/iran-flight-boards), and in the
+[latest release](https://github.com/airpor-ir/archiver/releases/tag/dataset) on GitHub, which is updated every night.
 
 The code, and the archive of each airport with its full history: [github.com/airpor-ir](https://github.com/airpor-ir). Delay
 statistics for Imam Khomeini Airport: [airpor.ir](https://airpor.ir/). Found a mistake?

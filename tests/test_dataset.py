@@ -70,6 +70,11 @@ def test_archives_become_one_dataset(tmp_path):
     }  # fmt: skip
     metadata = json.loads((tmp_path / "kaggle/dataset-metadata.json").read_text(encoding="utf-8"))
     assert metadata["id"] == "name/flights" and metadata["description"].startswith("# Iran Airport")
+    for resource in metadata["resources"]:
+        header = (tmp_path / "kaggle" / resource["path"]).read_text(encoding="utf-8").splitlines()[0]
+        fields = resource["schema"]["fields"]
+        assert [field["name"] for field in fields] == header.split(",")
+        assert all(field["description"] for field in fields), resource["path"]
     assert 6 <= len(metadata["title"]) <= 50 and 20 <= len(metadata["subtitle"]) <= 80  # Kaggle's limits
 
 
@@ -105,6 +110,13 @@ def test_the_card_describes_every_column_and_has_no_blanks(tmp_path):
     assert "\u2014" not in text and "عرفانزاده" in text
     for column in (*dataset.FLIGHTS, *dataset.AIRCRAFT):
         assert f"`{column}`" in text, column
+
+
+def test_kaggle_gets_whole_paragraphs():
+    text = "# A\ntext\n\none\ntwo\n\n- item\n  goes on\n- next\n\n| a |\n|---|\n| b |\n\n```python\nx = 1\ny = 2\n```\n`c` and\nd\n"
+    assert dataset.unwrapped(text) == (
+        "# A\ntext\n\none two\n\n- item goes on\n- next\n\n| a |\n|---|\n| b |\n\n```python\nx = 1\ny = 2\n```\n`c` and d"
+    )
 
 
 def test_the_card_of_the_repository_exists():
