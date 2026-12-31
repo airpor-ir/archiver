@@ -1,9 +1,8 @@
 name: Watch readings
 
 # Fails when any board was read less than half as often as it should be in the last three hours, so that GitHub
-# sends one email about it. It runs on GitHub's own schedule and not from the outside trigger that starts the
-# archives' poll.yml, since that is what it watches. GitHub skips many scheduled runs, so an alert may come
-# some hours late.
+# sends one email about it. The trigger starts it every hour. It keeps GitHub's own schedule as well, since the
+# trigger is what it watches: if that stops, GitHub still starts this a few times a day.
 on:
   schedule:
     - cron: "27 * * * *"

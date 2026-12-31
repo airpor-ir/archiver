@@ -81,24 +81,27 @@ https://github.com/airpor-ir/archiver/releases/latest/download/flights.parquet
 |---|---|---|---|
 | `poll.yml` | each archive | every 10 minutes | reads the board, commits what changed, publishes the RSS feeds |
 | `daily.yml` | each archive | after midnight in Tehran | writes the monthly `full` files, a release and the `data` branch |
-| `aircraft.yml` | each archive | twice a day | matches flights to aircraft |
+| `aircraft.yml` | each archive | twice a day, after `gather.yml` | matches flights to aircraft |
 | `backup.yml` | each archive | weekly, monthly | copies the archive to Software Heritage and Zenodo |
 | `backup-all.yml` | here | weekly | copies all archives to the Internet Archive as one item |
-| `gather.yml` | here | once a day | writes [`legs`](legs): what adsb.lol and Flightradar24 heard of the flights on all boards |
+| `gather.yml` | here | twice a day | writes [`legs`](legs): what adsb.lol and Flightradar24 heard of the flights on all boards |
 | `dataset.yml` | here | after the daily builds | puts all archives together into one dataset and publishes it |
 | `watch.yml` | here | hourly | fails if a board was hardly read in the last three hours |
 
 The archives call the workflows on `main` here, so a change here reaches all of them at their next run.
 
-**The trigger.** GitHub starts only a few of the scheduled runs, so the Cloudflare Worker in [`trigger`](trigger) starts
-every `poll.yml` every 10 minutes. It needs a fine-grained GitHub token of the organization with **Actions: Read and
+**The trigger.** GitHub starts many scheduled runs hours late or not at all, so the Cloudflare Worker in
+[`trigger`](trigger) starts all of them. It runs every minute, and [`timetable.js`](trigger/src/timetable.js) says what is
+due. Only `poll.yml` and `watch.yml` have a schedule on GitHub as well, so that something still runs, and the alarm still
+works, if the Worker stops. To add a job, add it to the timetable. The Worker needs a fine-grained GitHub token of the organization with **Actions: Read and
 write** as its `GITHUB_TOKEN` secret. [`trigger/set-token.sh`](trigger/set-token.sh) sets it. If the token expires, `watch.yml` fails. Run `npm install` and
-`npx cf deploy` in that directory after changing it or `airports.json`.
+`npx cf deploy` in that directory after changing it or `airports.json`; `node --test trigger/trigger.test.mjs` runs its
+tests.
 
 The Worker can also start other workflows of the organization once an hour, at one minute past: name them in its
 `HOURLY` secret as `repository/workflow.yml`, separated by spaces
 (`npx cf workers secrets update HOURLY --worker airpor-ir-poll-trigger --type secret_text --text "..."`). The token
-must reach those repositories, and with the archives the Worker may make 50 requests a run.
+must reach those repositories. The Worker may make 50 requests a minute.
 
 **Secrets**, set for the organization: `BOARD_PROXY`, an HTTP proxy in Iran (`http://user:password@host:port`), since
 fids.airport.ir refuses visitors from abroad. The proxy only has to open `fids.airport.ir:443`. `ZENODO_TOKEN` and

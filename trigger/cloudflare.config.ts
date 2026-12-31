@@ -7,7 +7,7 @@ export default defineConfig({
     entrypoint: "src/index.js",
     workersDev: false,
     observability: { enabled: true },
-    // One minute after ika-poll-trigger, which starts the readings of ika-archive.
-    triggers: [triggers.scheduled({ schedule: "1-59/10 * * * *" })],
+    // Every minute; src/timetable.js knows what is due. The free plan allows five schedules for each account.
+    triggers: [triggers.scheduled({ schedule: "* * * * *" })],
   },
 });

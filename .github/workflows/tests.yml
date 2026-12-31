@@ -18,3 +18,5 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.0
       - run: uv sync
       - run: uv run --no-sync pytest
+      # The timetable of the trigger, with the Node.js that the runner image ships.
+      - run: node --test trigger/trigger.test.mjs

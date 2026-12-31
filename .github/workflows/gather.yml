@@ -1,12 +1,10 @@
 name: Gather aircraft
 
-# Once a day, for all archives: reads adsb.lol's history of the day before, which is published around 03:30 UTC,
+# Twice a day, for all archives: reads adsb.lol's history of the day before, which is published around 03:30 UTC,
 # and asks Flightradar24 about the flights nobody named an aircraft for. Days that were not read yet are caught
 # up on, so the second run mostly matters when the first one came too early or failed.
+# trigger/src/timetable.js says when it starts.
 on:
-  schedule:
-    - cron: "40 4 * * *"
-    - cron: "40 10 * * *"
   workflow_dispatch:
 
 permissions:
