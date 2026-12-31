@@ -37,8 +37,8 @@ Every flight on the public flight boards of {{AIRPORTS}} Iranian airports, read 
 boards showed: new estimates, delays, cancellations, gates. The boards keep no history, so what they showed cannot be looked
 up later. This dataset is that history, and it grows every day.
 
-**So far:** {{FLIGHTS}} flights at {{ACTIVE}} airports, from {{FIRST}} to {{LAST}}. The other airports had no
-flights on their boards yet.
+**So far:** {{FLIGHTS}} flights at {{ACTIVE}} airports, from {{FIRST}} to {{LAST}}. The boards of the other
+airports have been empty (see [below](#before-you-use-it)).
 
 [توضیح فارسی](#تابلوی-پرواز-فرودگاه‌های-ایران)
 
@@ -110,6 +110,9 @@ more after the flight.
   went in between is missing.
 - **Coverage starts on different days.** IKA starts on 2026-12-09, the others on the evening of 2026-12-30. The first
   days are incomplete: IKA was first read at 15:00 on 2026-12-09, and has a gap of 15 hours on 2026-12-10.
+- **An airport without flights here may still have some.** Some boards are empty at the source. On 2026-12-30 and 31 the
+  boards of Khorramabad, Larestan, Ramsar and Yasuj were, while Mehrabad's or Mashhad's had flights to and from them. Look for
+  such an airport in `airport_en` too.
 - **The newest flights may not have happened yet.** Boards list flights hours ahead, so leave out rows without `actual` when
   you measure delays.
 - **The boards differ.** An empty value may mean that the board does not have that column. Most have no gates or
@@ -189,6 +192,9 @@ statistics for Imam Khomeini Airport: [airpor.ir](https://airpor.ir/). Found a m
 - **فاصلهٔ خواندن‌ها در بهترین حالت ۱۰ دقیقه است.** تغییری که بین دو خواندن آمده و رفته ثبت نشده است.
 - **شروع پوشش یکسان نیست.** فرودگاه امام خمینی از ۱۸ آذر ۱۴۰۵ و بقیه از شامگاه ۹ دی ۱۴۰۵ خوانده شده‌اند و روزهای اول
   کامل نیستند.
+- **فرودگاهی که اینجا پروازی ندارد، شاید در واقع پرواز داشته باشد.** تابلوی بعضی فرودگاه‌ها از اصل خالی است. مثلاً در ۹ و ۱۰ دی
+  ۱۴۰۵ تابلوهای خرم‌آباد، لارستان، رامسر و یاسوج خالی بودند، در حالی که تابلوی مهرآباد یا مشهد پروازهایی به آن‌ها و از آن‌ها
+  نشان می‌داد. چنین فرودگاهی را در ستون `airport_fa` هم جست‌وجو کنید.
 - **تازه‌ترین پروازها شاید هنوز انجام نشده باشند.** تابلوها پروازهای چند ساعت بعد را هم نشان می‌دهند. برای محاسبهٔ تأخیر،
   ردیف‌های بدون `actual` را کنار بگذارید.
 - **تابلوها با هم فرق دارند.** خانهٔ خالی ممکن است یعنی آن تابلو چنین ستونی ندارد.
