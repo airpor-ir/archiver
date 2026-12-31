@@ -9,6 +9,8 @@ What to know about it:
 - **The date column is wrong.** On Wednesday 2026-12-30 it gave tomorrow's flights, called Thursday, the date
   2027-01-01, and today's international flights too. The weekday next to the scheduled time is right, so the
   date is worked out from that (see :func:`scheduled_at`) and the column is not used.
+- **The day before is cleared after midnight**, also flights that are still delayed: at 02:21 on 2026-12-31 no
+  flight of 2026-12-30 was left on any of the boards. Those never show how they ended.
 - **Flights have no id**, so the archive makes one from the flight number (see ``store.assign_ids``).
 - It is in Persian only. English names come from ``names``.
 - A status holds several parts, with their times: ``تخمین نشست 12:40 | نشست12:39 | پایان دریافت بار``. The "actual
