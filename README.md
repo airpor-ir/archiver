@@ -95,6 +95,11 @@ every `poll.yml` every 10 minutes. It needs a fine-grained GitHub token of the o
 write** as its `GITHUB_TOKEN` secret. [`trigger/set-token.sh`](trigger/set-token.sh) sets it. If the token expires, `watch.yml` fails. Run `npm install` and
 `npx cf deploy` in that directory after changing it or `airports.json`.
 
+The Worker can also start other workflows of the organization once an hour, at one minute past: name them in its
+`HOURLY` secret as `repository/workflow.yml`, separated by spaces
+(`npx cf workers secrets update HOURLY --worker airpor-ir-poll-trigger --type secret_text --text "..."`). The token
+must reach those repositories, and with the archives the Worker may make 50 requests a run.
+
 **Secrets**, set for the organization: `BOARD_PROXY`, an HTTP proxy in Iran (`http://user:password@host:port`), since
 fids.airport.ir refuses visitors from abroad. The proxy only has to open `fids.airport.ir:443`. `ZENODO_TOKEN` and
 `SWH_TOKEN` are optional, for the backups. `IA_ACCESS_KEY` and `IA_SECRET_KEY` are set for this repository only.
