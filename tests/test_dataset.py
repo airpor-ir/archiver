@@ -70,6 +70,7 @@ def test_archives_become_one_dataset(tmp_path):
     }  # fmt: skip
     metadata = json.loads((tmp_path / "kaggle/dataset-metadata.json").read_text(encoding="utf-8"))
     assert metadata["id"] == "name/flights" and metadata["description"].startswith("# Iran Airport")
+    assert "<div" not in metadata["description"] and "\n# تابلوی پرواز" in metadata["description"]
     for resource in metadata["resources"]:
         header = (tmp_path / "kaggle" / resource["path"]).read_text(encoding="utf-8").splitlines()[0]
         fields = resource["schema"]["fields"]

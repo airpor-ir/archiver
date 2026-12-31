@@ -66,8 +66,20 @@ jobs:
         run: |
           if [ -z "$KAGGLE_API_TOKEN" ] || [ -z "$KAGGLE_DATASET" ]; then
             echo "::warning::Kaggle skipped: KAGGLE_API_TOKEN or KAGGLE_DATASET is not set"
-          elif [ "$CREATE" = true ]; then
+            exit 0
+          fi
+          if [ "$CREATE" = true ]; then
             uv run --no-sync kaggle datasets create -p _dataset/kaggle --public
           elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || [ "$(date -u +%u)" = 1 ]; then
             uv run --no-sync kaggle datasets version -p _dataset/kaggle -m "Update to $(TZ=Asia/Tehran date +%F)"
+          else
+            exit 0
           fi
+          # Kaggle takes the descriptions of files and columns only for a version that is ready.
+          for _ in $(seq 1 20); do
+            sleep 15
+            status=$(uv run --no-sync kaggle datasets status "$KAGGLE_DATASET" || true)
+            echo "$status"
+            case "$status" in *ready*) break ;; esac
+          done
+          uv run --no-sync kaggle datasets metadata --update -p _dataset/kaggle "$KAGGLE_DATASET"

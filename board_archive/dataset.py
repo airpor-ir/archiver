@@ -280,7 +280,9 @@ def kaggle_metadata(text: str, dataset_id: str) -> dict[str, Any]:
         meanings = column_descriptions(text, name)
         fields = [{"name": key, "description": meanings.get(key, ""), "type": kaggle_type(key)} for key in columns]
         resources.append({"path": f"{name}.csv", "description": f"One row is {files[name]}", "schema": {"fields": fields}})
-    description = unwrapped(re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S).strip())
+    body = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
+    # Kaggle shows Markdown inside a tag as it is written, so the Persian part goes without its direction.
+    description = unwrapped(re.sub(r"^</?div.*>\n+", "", body, flags=re.M).strip())
     return {
         "title": "Iran Airport Flight Boards",
         "subtitle": "Flights, delays and every change on the boards of 39 airports, read every 10 min",
@@ -289,6 +291,7 @@ def kaggle_metadata(text: str, dataset_id: str) -> dict[str, Any]:
         "keywords": ["aviation", "tabular", "time series analysis"],
         "description": description,
         "resources": resources,
+        "expectedUpdateFrequency": "weekly",
     }
 
 
