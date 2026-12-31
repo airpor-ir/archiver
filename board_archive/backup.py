@@ -1,4 +1,4 @@
-"""Copies of the archive outside GitHub: Zenodo, the Internet Archive and Software Heritage.
+"""Copies of one archive outside GitHub: Zenodo and Software Heritage. ``backup_all`` sends all to the Internet Archive.
 
 GitHub is the only place the archive lives, and the board it records cannot be read back in time,
 so ``backup.yml`` sends copies elsewhere on a schedule:
@@ -8,8 +8,6 @@ so ``backup.yml`` sends copies elsewhere on a schedule:
   file sizes and hashes). The upload commands read that directory.
 - ``zenodo`` publishes the snapshot as a new version of one Zenodo record, so every version shares
   one concept DOI. With ``--create`` it makes the first version from ``.zenodo.json`` instead.
-- ``internet-archive`` uploads the snapshot as its own archive.org item, ``{iata}-flight-board-archive-{YYYYMMDD}``,
-  and asks the Wayback Machine to save the repository page and the data branch files.
 - ``software-heritage`` asks Software Heritage to crawl the repository now ("Save Code Now").
 
 Only the standard library is used. Credentials come from the environment; a target without them is
@@ -31,7 +29,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .airports import OWNER, Airport, airport_of
+from .airports import airport_of
 from .build import artifacts
 from .store import TEHRAN, Archive
 
@@ -42,7 +40,6 @@ CHECKSUMS = "SHA256SUMS"
 ZENODO_URL = "https://zenodo.org"
 IA_S3_URL = "https://s3.us.archive.org"
 IA_COLLECTION = "opensource_media"
-WAYBACK_SAVE_URL = "https://web.archive.org/save"
 SWH_URL = "https://archive.softwareheritage.org"
 
 USER_AGENT = "board-archive-backup/1.0"
@@ -225,60 +222,8 @@ def zenodo(
 # --- Internet Archive --------------------------------------------------------------------------
 
 
-def internet_archive(
-    snapshot: Snapshot,
-    *,
-    access_key: str,
-    secret_key: str,
-    airport: Airport,
-    prefix: str | None = None,
-    collection: str = IA_COLLECTION,
-) -> str:
-    """Upload the snapshot as the item ``{prefix}-{YYYYMMDD}`` and return its identifier."""
-    identifier = f"{prefix or item_prefix(airport)}-{snapshot.date.replace('-', '')}"
-    headers = {
-        "Authorization": f"LOW {access_key}:{secret_key}",
-        "x-amz-auto-make-bucket": "1",
-        "x-archive-queue-derive": "0",
-        **ia_metadata_headers(snapshot, airport, collection),
-    }
-    for path in snapshot.paths:
-        url = f"{IA_S3_URL}/{identifier}/{urllib.parse.quote(path.name)}"
-        request("PUT", url, headers={**headers, "x-archive-size-hint": str(path.stat().st_size)}, data=path, retries=3)
-    return identifier
-
-
-def item_prefix(airport: Airport) -> str:
-    return f"{airport.iata.lower()}-flight-board-archive"
-
-
-def ia_metadata_headers(snapshot: Snapshot, airport: Airport, collection: str) -> dict[str, str]:
-    repo = airport.repo
-    metadata: list[tuple[str, str]] = [
-        ("mediatype", "data"),
-        ("collection", collection),
-        ("title", f"{airport.iata} Flight Board Archive, snapshot of {snapshot.date}"),
-        (
-            "description",
-            (
-                f"Every reading of the flight board of {airport.name['en']} ({airport.iata}, {airport.icao}), Iran, "
-                f"as published on {airport.page}, archived by {airport.repository}. {repo}.zip is the repository "
-                f"at commit {snapshot.commit}; {repo}.bundle is a git bundle with its full history (git clone "
-                f"{repo}.bundle); the CSV and JSON files are the release files of that day. "
-                "The compilation is licensed under CC BY 4.0, except the aircraft data, which has the terms of its "
-                "sources (see the README)."
-            ),
-        ),
-        ("date", snapshot.date),
-        ("source", airport.repository),
-        ("licenseurl", DATA_LICENSE_URL),
-        ("subject", "flights"),
-        ("subject", "aviation"),
-        ("subject", "airport"),
-        ("subject", airport.city["en"]),
-        ("subject", airport.iata),
-        ("subject", airport.icao),
-    ]
+def ia_headers(metadata: list[tuple[str, str]]) -> dict[str, str]:
+    """An item's metadata as the headers of archive.org's S3 API."""
     totals = {key: sum(1 for k, _ in metadata if k == key) for key, _ in metadata}
     seen: dict[str, int] = {}
     headers: dict[str, str] = {}
@@ -288,35 +233,6 @@ def ia_metadata_headers(snapshot: Snapshot, airport: Airport, collection: str) -
         name = f"x-archive-meta{seen[key]:02d}-{key}" if totals[key] > 1 else f"x-archive-meta-{key}"
         headers[name] = value if value.isascii() else f"uri({urllib.parse.quote(value)})"
     return headers
-
-
-def wayback_urls(airport: Airport) -> list[str]:
-    """The public pages worth a Wayback capture: the repository and the data branch files."""
-    raw = f"https://raw.githubusercontent.com/{OWNER}/{airport.repo}/data"
-    return [
-        airport.repository,
-        f"{raw}/flights.csv",
-        f"{raw}/changes.csv",
-        f"{raw}/aircraft.csv",
-        f"{raw}/gregorian_all.min.json",
-        f"{raw}/jalali_all.min.json",
-    ]
-
-
-def wayback_save(url: str, *, access_key: str, secret_key: str) -> dict[str, Any]:
-    """Ask the Wayback Machine to capture ``url`` (Save Page Now). Returns its answer."""
-    response = request(
-        "POST",
-        WAYBACK_SAVE_URL,
-        headers={
-            "Accept": "application/json",
-            "Authorization": f"LOW {access_key}:{secret_key}",
-            "Content-Type": "application/x-www-form-urlencoded",
-        },
-        data=urllib.parse.urlencode({"url": url, "skip_first_archive": "1"}).encode(),
-        retries=2,
-    )
-    return _json(response)
 
 
 # --- Software Heritage -------------------------------------------------------------------------

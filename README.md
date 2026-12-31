@@ -75,7 +75,8 @@ https://github.com/airpor-ir/archiver/releases/latest/download/flights.parquet
 | `poll.yml` | each archive | every 10 minutes | reads the board, commits what changed, publishes the RSS feeds |
 | `daily.yml` | each archive | after midnight in Tehran | writes the monthly `full` files, a release and the `data` branch |
 | `aircraft.yml` | each archive | twice a day | matches flights to aircraft |
-| `backup.yml` | each archive | weekly, monthly | copies the archive to Software Heritage, the Internet Archive and Zenodo |
+| `backup.yml` | each archive | weekly, monthly | copies the archive to Software Heritage and Zenodo |
+| `backup-all.yml` | here | weekly | copies all archives to the Internet Archive as one item |
 | `gather.yml` | here | once a day | writes [`legs`](legs): what adsb.lol and Flightradar24 heard of the flights on all boards |
 | `dataset.yml` | here | after the daily builds | puts all archives together into one dataset and publishes it |
 | `watch.yml` | here | hourly | fails if a board was hardly read in the last three hours |
@@ -88,8 +89,8 @@ write** as its `GITHUB_TOKEN` secret. [`trigger/set-token.sh`](trigger/set-token
 `npx cf deploy` in that directory after changing it or `airports.json`.
 
 **Secrets**, set for the organization: `BOARD_PROXY`, an HTTP proxy in Iran (`http://user:password@host:port`), since
-fids.airport.ir refuses visitors from abroad. The proxy only has to open `fids.airport.ir:443`. `IA_ACCESS_KEY`,
-`IA_SECRET_KEY`, `ZENODO_TOKEN` and `SWH_TOKEN` are optional, for the backups.
+fids.airport.ir refuses visitors from abroad. The proxy only has to open `fids.airport.ir:443`. `ZENODO_TOKEN` and
+`SWH_TOKEN` are optional, for the backups. `IA_ACCESS_KEY` and `IA_SECRET_KEY` are set for this repository only.
 
 ## Development
 

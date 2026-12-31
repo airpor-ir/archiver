@@ -1,0 +1,30 @@
+name: Backup of all archives
+
+# Once a week: copies all archives, with their full history, and the dataset of all airports to the Internet Archive
+# as one item, `iran-flight-boards-{YYYYMMDD}`. It is one item, sent slowly and never sent again after a refusal,
+# because archive.org's spam filter refused one item per airport. Do not split it up.
+on:
+  schedule:
+    - cron: "20 6 * * 1" # Monday, 09:50 in Tehran
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup-all
+  cancel-in-progress: false
+
+jobs:
+  internet-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync --no-dev --group dataset
+      - name: Copy all archives to the Internet Archive
+        env:
+          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
+          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
+        run: uv run --no-sync python -m board_archive backup-all --dir "$RUNNER_TEMP/backup"
