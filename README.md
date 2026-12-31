@@ -98,8 +98,8 @@ write** as its `GITHUB_TOKEN` secret. [`trigger/set-token.sh`](trigger/set-token
 `npx cf deploy` in that directory after changing it or `airports.json`; `node --test trigger/trigger.test.mjs` runs its
 tests.
 
-The Worker can also start other workflows of the organization once an hour, at one minute past: name them in its
-`HOURLY` secret as `repository/workflow.yml`, separated by spaces
+The Worker can also start other workflows of the organization, at one minute past every hour and on the 2nd of every month
+at 01:30: name them in its `HOURLY` and `MONTHLY` secrets as `repository/workflow.yml`, separated by spaces
 (`npx cf workers secrets update HOURLY --worker airpor-ir-poll-trigger --type secret_text --text "..."`). The token
 must reach those repositories. The Worker may make 50 requests a minute.
 

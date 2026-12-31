@@ -3,8 +3,8 @@ import airports from "../../airports.json" with { type: "json" };
 
 const MONDAY = 1;
 
-/** The workflows to start in the minute of `date`: [{ repo, workflow, inputs }]. */
-export function due(date, hourly = "") {
+/** The workflows to start in the minute of `date`: [{ repo, workflow, inputs }]. `more` has the lists of the secrets. */
+export function due(date, more = {}) {
   const minute = date.getUTCMinutes();
   const now = date.getUTCHours() * 60 + minute;
   const at = (hour, min = 0) => now === hour * 60 + min;
@@ -26,8 +26,8 @@ export function due(date, hourly = "") {
   if (monday && at(6, 20)) start("archiver", "backup-all.yml");
   if (minute === 27) start("archiver", "watch.yml");
 
-  if (minute === 1) {
-    for (const entry of hourly.split(/\s+/).filter(Boolean)) start(...entry.split("/"));
-  }
+  const startListed = (list = "") => list.split(/\s+/).filter(Boolean).forEach((entry) => start(...entry.split("/")));
+  if (minute === 1) startListed(more.HOURLY);
+  if (date.getUTCDate() === 2 && at(1, 30)) startListed(more.MONTHLY);
   return jobs;
 }

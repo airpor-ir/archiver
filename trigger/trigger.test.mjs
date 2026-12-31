@@ -9,10 +9,10 @@ const airports = JSON.parse(readFileSync(new URL("../airports.json", import.meta
 const HOUR = 3600e3;
 
 /** Every job of the days from `first`, as { time, repo, workflow, inputs }. */
-function run(first, days, hourly) {
+function run(first, days, more) {
   const jobs = [];
   for (let time = Date.parse(first); time < Date.parse(first) + days * 24 * HOUR; time += 60e3) {
-    const found = due(new Date(time), hourly);
+    const found = due(new Date(time), more);
     assert.ok(found.length <= 45, `${found.length} requests at ${new Date(time).toISOString()}`);
     jobs.push(...found.map((job) => ({ time: new Date(time).toISOString().slice(0, 16), ...job })));
   }
@@ -20,7 +20,7 @@ function run(first, days, hourly) {
 }
 
 // Monday, 2027-02-01 to Sunday, 2027-02-28: the 2nd of the month is in it.
-const month = run("2027-02-01T00:00Z", 28, "playground/ledger.yml");
+const month = run("2027-02-01T00:00Z", 28, { HOURLY: "private/ledger.yml", MONTHLY: "private/research.yml private/more.yml" });
 const of = (repo, workflow) => month.filter((job) => job.repo === repo && job.workflow === workflow);
 
 test("every archive gets all of its jobs", () => {
@@ -47,7 +47,7 @@ test("the shared jobs", () => {
 
 test("every workflow it starts exists and takes its inputs", () => {
   const root = new URL("../", import.meta.url);
-  for (const { repo, workflow, inputs } of month.filter((job) => job.repo !== "playground")) {
+  for (const { repo, workflow, inputs } of month.filter((job) => job.repo !== "private")) {
     const folder = repo === "archiver" ? "" : "templates/";
     const text = readFileSync(new URL(`${folder}.github/workflows/${workflow}`, root), "utf8");
     assert.match(text, /^  workflow_dispatch:/m, workflow);
@@ -62,8 +62,9 @@ test("the aircraft follow gather.yml and the dataset follows the daily builds", 
   assert.ok(times("daily.yml").at(-1) < times("dataset.yml")[0]);
 });
 
-test("the workflows of HOURLY start once an hour", () => {
-  assert.equal(of("playground", "ledger.yml").length, 28 * 24);
+test("the workflows of HOURLY and MONTHLY", () => {
+  assert.equal(of("private", "ledger.yml").length, 28 * 24);
+  for (const name of ["research.yml", "more.yml"]) assert.deepEqual(of("private", name).map((job) => job.time), ["2027-02-02T01:30"]);
   assert.equal(due(new Date("2027-02-03T12:01Z")).length, airports.length);
 });
 
